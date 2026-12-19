@@ -5,7 +5,7 @@
 //! 支援 target：
 //! - linux x86_64 / aarch64（glibc；無 musl 版）
 //! - macos x86_64 / aarch64
-//! - windows x86_64 / x86（x86 無官方 import library，MSVC 連結需自行處理，見 README）
+//! - windows x86_64 / x86（x86 import library 由 DLL 匯出表自行產生，見 vendor/PROVENANCE.md）
 //!
 //! 環境變數覆寫：
 //! - `FUBON_NEO_LIB_DIR`：改用指定目錄內的原生庫（檔名依 OS 慣例）。

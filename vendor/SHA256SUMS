@@ -4,4 +4,6 @@
 b7d99108920275ded4464a369b1f227b750a94b5fcfdb031d55d02e5a1e86e60  vendor/osx-x64/libfubon.dylib
 143c2f5d2e53f00007c96d625ca8ed7e1a1001f0c1de809c203dbe87447e0afc  vendor/win-x64/fubon.dll
 3bff1697a6ac86d20adb87e68fbc832a892fc48c24c0e41d43403faee489ba48  vendor/win-x64/fubon.lib
+e3afbd38d526b6f3d9ad7e9b4a2ebc62e48ee1377006c8195ec4ed774910f336  vendor/win-x86/fubon.def
 ee4138eb3cf127ee77d3bc71edda3602a52f6dfcec4c89cfe74d99d8bd49a286  vendor/win-x86/fubon.dll
+7ea4d4e95a78d4b7d6f36671c7706b7d8868281a1b8ff253d92e959e71ed9ed9  vendor/win-x86/fubon.lib

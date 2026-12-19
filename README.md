@@ -36,7 +36,7 @@ tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 | macOS x86_64 | `x86_64-apple-darwin` | `vendor/osx-x64/libfubon.dylib` | |
 | macOS aarch64 | `aarch64-apple-darwin` | `vendor/osx-arm64/libfubon.dylib` | |
 | Windows x86_64 | `x86_64-pc-windows-msvc` | `vendor/win-x64/fubon.dll` + `fubon.lib` | DLL 複製到 exe 旁 |
-| Windows x86 | `i686-pc-windows-msvc` | `vendor/win-x86/fubon.dll` | 官方未提供 import lib，需自行產生 |
+| Windows x86 | `i686-pc-windows-msvc` | `vendor/win-x86/fubon.dll` + `fubon.lib` | import lib 由 DLL 匯出表自行產生（官方未提供），見 `vendor/PROVENANCE.md` |
 
 其他 target 在 build 時給出明確錯誤訊息。
 
@@ -154,7 +154,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
   本機 mock REST/WS 協定。首次正式使用請先在測試環境驗證。
 - 期貨/選擇權在 C++/Go 官方支援範圍外，但 v2.5.0 原生庫與綁定實際包含
   完整期貨函數（本 package 全數實現）；官方支援承諾以富邦文件為準。
-- Windows x86 缺官方 import lib；Linux 無 musl 版（glibc ≥ 2.28）。
+- Linux 無 musl 版（glibc ≥ 2.28，Alpine/靜態編譯不可用）；
+  Windows x86 的 import lib 為自行產生（已做 i686 連結測試，未在真實
+  Windows 上執行）。
 - WebSocket subscribe/auth/ping 的確切 wire JSON 未與正式主機比對
   （依 C# IL 字串常數與官方 Python/JS 版協定實現，本機 mock 驗證）。
 - `FubonSDK::new()` / `with_url()` 的 pong/missed 傳 null 由 core 選預設
@@ -162,7 +164,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## 原生庫來源與授權
 
-`vendor/` 原生庫取自官方 C# SDK v2.5.0 套件（`fubon.lib` 取自官方 C++ 套件），
+`vendor/` 原生庫取自官方 C# SDK v2.5.0 套件（win-x64 `fubon.lib` 取自官方
+C++ 套件，win-x86 `fubon.lib` 由 DLL 匯出表自行產生），
 SHA-256 見 `vendor/SHA256SUMS`，出處見 `vendor/PROVENANCE.md`。
 官方套件未附 LICENSE 檔；本 package 供個人使用，**散布（含多用戶產品內嵌）
 前須取得富邦授權確認**。

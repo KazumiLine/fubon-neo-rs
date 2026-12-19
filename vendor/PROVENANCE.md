@@ -13,6 +13,7 @@ https://www.fbs.com.tw/TradeAPI/docs/download/download-sdk
 | `win-x64/` | `fubon.dll` | C# 套件 `runtimes/win-x64/native/` |
 | `win-x64/` | `fubon.lib` | 官方 C++ SDK 套件 v2.5.0 `bindings/`（MSVC import library，匯出符號與 DLL 相同） |
 | `win-x86/` | `fubon.dll` | C# 套件 `runtimes/win-x86/native/` |
+| `win-x86/` | `fubon.def` + `fubon.lib` | 自行產生：官方未提供 x86 import library。`fubon.def` 由 `fubon.dll` 匯出表（277 符號，與 win-x64 匯出集合相同）產生，`fubon.lib` 以 `lld-link /lib /def:fubon.def /machine:x86` 生成；已驗證 lib 符號與 DLL 匯出逐一相同，並以 clang i686-pc-windows-msvc 物件 + lld 連結測試通過（產出 PE32 DLL 正確 import `fubon.dll`）。未在真實 Windows 上執行驗證。 |
 
 雜湊見 `SHA256SUMS`（`sha256sum -c vendor/SHA256SUMS` 可驗證）。
 
