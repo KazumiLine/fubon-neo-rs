@@ -1,0 +1,5128 @@
+{
+  "safety": "Reflection + pure functions + intercepting-handler REST capture only. No login, no real token, no external connection.",
+  "notes": [
+    "No login, no real token, no connection to any market-data/trading host.",
+    "REST shapes captured via an intercepting HttpMessageHandler with the dummy token string \"PARITY-TOKEN\"; requests never leave the process.",
+    "WebSocket clients are constructed only (never Connect) with loopback URLs and empty token, except SpeedModeGuard probes which also use loopback + empty token.",
+    "InitRealtime is NOT called: it exchanges a realtime token (network + login state).",
+    "BuildStreamingUrl visibility: internal static FugleMarketData.WebsocketClient.FugleWebsocketClientFactory.BuildStreamingUrl(string baseUrl, string product, string requested)"
+  ],
+  "pureFunctionCases": [
+    {
+      "case": "WebsocketVersion.SupportedVersions (private static field)",
+      "ok": true,
+      "result": {
+        "stock": [
+          "v1.0"
+        ],
+        "futopt": [
+          "v1.0",
+          "v1.1"
+        ]
+      }
+    },
+    {
+      "case": "WebsocketVersion.LatestVersion(futopt) [public static]",
+      "ok": true,
+      "result": "v1.1"
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(futopt, null) [public static]",
+      "ok": true,
+      "result": "v1.1"
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(futopt, ) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: futopt streaming does not support  (supported: v1.0, v1.1)."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(futopt, latest) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: futopt streaming does not support latest (supported: v1.0, v1.1)."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(futopt, v0.0.0) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: futopt streaming does not support v0.0.0 (supported: v1.0, v1.1)."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(futopt, bogus) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: futopt streaming does not support bogus (supported: v1.0, v1.1)."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(futopt, v1.0) [public static]",
+      "ok": true,
+      "result": "v1.0"
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(futopt, v1.1) [public static]",
+      "ok": true,
+      "result": "v1.1"
+    },
+    {
+      "case": "WebsocketVersion.LatestVersion(stock) [public static]",
+      "ok": true,
+      "result": "v1.0"
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(stock, null) [public static]",
+      "ok": true,
+      "result": "v1.0"
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(stock, ) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: stock streaming does not support  (supported: v1.0)."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(stock, latest) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: stock streaming does not support latest (supported: v1.0)."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(stock, v0.0.0) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: stock streaming does not support v0.0.0 (supported: v1.0)."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(stock, bogus) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: stock streaming does not support bogus (supported: v1.0)."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(stock, v1.0) [public static]",
+      "ok": true,
+      "result": "v1.0"
+    },
+    {
+      "case": "WebsocketVersion.LatestVersion(bogus) [public static]",
+      "ok": false,
+      "error": "System.Collections.Generic.KeyNotFoundException: The given key 'bogus' was not present in the dictionary."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(bogus, null) [public static]",
+      "ok": false,
+      "error": "System.Collections.Generic.KeyNotFoundException: The given key 'bogus' was not present in the dictionary."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(bogus, ) [public static]",
+      "ok": false,
+      "error": "System.Collections.Generic.KeyNotFoundException: The given key 'bogus' was not present in the dictionary."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(bogus, latest) [public static]",
+      "ok": false,
+      "error": "System.Collections.Generic.KeyNotFoundException: The given key 'bogus' was not present in the dictionary."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(bogus, v0.0.0) [public static]",
+      "ok": false,
+      "error": "System.Collections.Generic.KeyNotFoundException: The given key 'bogus' was not present in the dictionary."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(bogus, bogus) [public static]",
+      "ok": false,
+      "error": "System.Collections.Generic.KeyNotFoundException: The given key 'bogus' was not present in the dictionary."
+    },
+    {
+      "case": "WebsocketVersion.LatestVersion() [public static]",
+      "ok": false,
+      "error": "System.Collections.Generic.KeyNotFoundException: The given key '' was not present in the dictionary."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(, null) [public static]",
+      "ok": false,
+      "error": "System.Collections.Generic.KeyNotFoundException: The given key '' was not present in the dictionary."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(, ) [public static]",
+      "ok": false,
+      "error": "System.Collections.Generic.KeyNotFoundException: The given key '' was not present in the dictionary."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(, latest) [public static]",
+      "ok": false,
+      "error": "System.Collections.Generic.KeyNotFoundException: The given key '' was not present in the dictionary."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(, v0.0.0) [public static]",
+      "ok": false,
+      "error": "System.Collections.Generic.KeyNotFoundException: The given key '' was not present in the dictionary."
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(, bogus) [public static]",
+      "ok": false,
+      "error": "System.Collections.Generic.KeyNotFoundException: The given key '' was not present in the dictionary."
+    },
+    {
+      "case": "WebsocketVersion.LatestVersion(null) [public static]",
+      "ok": false,
+      "error": "System.ArgumentNullException: Value cannot be null. (Parameter 'key')"
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(null, null) [public static]",
+      "ok": false,
+      "error": "System.ArgumentNullException: Value cannot be null. (Parameter 'key')"
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(null, ) [public static]",
+      "ok": false,
+      "error": "System.ArgumentNullException: Value cannot be null. (Parameter 'key')"
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(null, latest) [public static]",
+      "ok": false,
+      "error": "System.ArgumentNullException: Value cannot be null. (Parameter 'key')"
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(null, v0.0.0) [public static]",
+      "ok": false,
+      "error": "System.ArgumentNullException: Value cannot be null. (Parameter 'key')"
+    },
+    {
+      "case": "WebsocketVersion.ResolveVersion(null, bogus) [public static]",
+      "ok": false,
+      "error": "System.ArgumentNullException: Value cannot be null. (Parameter 'key')"
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(wss://express.fugle.tw/marketdata) [public static]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(wss://express.fugle.tw/marketdata, \"v1.0\") [public static]",
+      "ok": true,
+      "result": "wss://express.fugle.tw/marketdata/v1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(wss://express.fugle.tw/marketdata/) [public static]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(wss://express.fugle.tw/marketdata/, \"v1.0\") [public static]",
+      "ok": true,
+      "result": "wss://express.fugle.tw/marketdata/v1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(wss://fubon-api.fugle.tw/marketdata) [public static]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(wss://fubon-api.fugle.tw/marketdata, \"v1.0\") [public static]",
+      "ok": true,
+      "result": "wss://fubon-api.fugle.tw/marketdata/v1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(wss://express.fugle.tw/marketdata/v1.0) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must not contain a version segment (got: 'wss://express.fugle.tw/marketdata/v1.0'); pass the host and path prefix only — the version segment is appended by the SDK. The version comes from the versions option, e.g. new WebsocketVersionOptions { FutOpt = \"v1.1\" }."
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(wss://express.fugle.tw/marketdata/v1.0, \"v1.0\") [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must not include a version segment (found '/v1.0'). Pass the host and path prefix only: 'wss://express.fugle.tw/marketdata'. The version comes from the versions option, e.g. new WebsocketVersionOptions { FutOpt = \"v1.1\" }."
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(wss://express.fugle.tw/v1.0/marketdata) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must not contain a version segment (got: 'wss://express.fugle.tw/v1.0/marketdata'); pass the host and path prefix only — the version segment is appended by the SDK. The version comes from the versions option, e.g. new WebsocketVersionOptions { FutOpt = \"v1.1\" }."
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(wss://express.fugle.tw/v1.0/marketdata, \"v1.0\") [public static]",
+      "ok": true,
+      "result": "wss://express.fugle.tw/v1.0/marketdata/v1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(wss://127.0.0.1:9/marketdata) [public static]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(wss://127.0.0.1:9/marketdata, \"v1.0\") [public static]",
+      "ok": true,
+      "result": "wss://127.0.0.1:9/marketdata/v1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(ws://127.0.0.1:9/marketdata) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must be a wss:// URL, got: 'ws://127.0.0.1:9/marketdata'"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(ws://127.0.0.1:9/marketdata, \"v1.0\") [public static]",
+      "ok": true,
+      "result": "ws://127.0.0.1:9/marketdata/v1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(https://api.fugle.tw/marketdata) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must be a wss:// URL, got: 'https://api.fugle.tw/marketdata'"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(https://api.fugle.tw/marketdata, \"v1.0\") [public static]",
+      "ok": true,
+      "result": "https://api.fugle.tw/marketdata/v1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(http://example.com/marketdata) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must be a wss:// URL, got: 'http://example.com/marketdata'"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(http://example.com/marketdata, \"v1.0\") [public static]",
+      "ok": true,
+      "result": "http://example.com/marketdata/v1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(WSS://express.fugle.tw/marketdata) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must be a wss:// URL, got: 'WSS://express.fugle.tw/marketdata'"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(WSS://express.fugle.tw/marketdata, \"v1.0\") [public static]",
+      "ok": true,
+      "result": "WSS://express.fugle.tw/marketdata/v1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(wss://express.fugle.tw) [public static]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(wss://express.fugle.tw, \"v1.0\") [public static]",
+      "ok": true,
+      "result": "wss://express.fugle.tw/v1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(wss://express.fugle.tw/marketdata?x=1) [public static]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(wss://express.fugle.tw/marketdata?x=1, \"v1.0\") [public static]",
+      "ok": true,
+      "result": "wss://express.fugle.tw/marketdata?x=1/v1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(express.fugle.tw/marketdata) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must be a wss:// URL, got: 'express.fugle.tw/marketdata'"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(express.fugle.tw/marketdata, \"v1.0\") [public static]",
+      "ok": true,
+      "result": "express.fugle.tw/marketdata/v1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl() [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must be a wss:// URL, got: ''"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(, \"v1.0\") [public static]",
+      "ok": true,
+      "result": "/v1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(null) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must be a wss:// URL, got: ''"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(null, \"v1.0\") [public static]",
+      "ok": false,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "case": "WebsocketBaseUrl.ValidateBaseUrl(not a url) [public static]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must be a wss:// URL, got: 'not a url'"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(not a url, \"v1.0\") [public static]",
+      "ok": true,
+      "result": "not a url/v1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(\"wss://express.fugle.tw/marketdata\", null)",
+      "ok": true,
+      "result": "wss://express.fugle.tw/marketdata/"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(\"wss://express.fugle.tw/marketdata\", )",
+      "ok": true,
+      "result": "wss://express.fugle.tw/marketdata/"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(\"wss://express.fugle.tw/marketdata\", 1.0)",
+      "ok": true,
+      "result": "wss://express.fugle.tw/marketdata/1.0"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(\"wss://express.fugle.tw/marketdata\", v1)",
+      "ok": true,
+      "result": "wss://express.fugle.tw/marketdata/v1"
+    },
+    {
+      "case": "WebsocketBaseUrl.WithVersion(\"wss://express.fugle.tw/marketdata\", bogus)",
+      "ok": true,
+      "result": "wss://express.fugle.tw/marketdata/bogus"
+    },
+    {
+      "case": "BuildStreamingUrl(null, futopt, null) [internal static]",
+      "ok": false,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "case": "BuildStreamingUrl(null, futopt, bogus) [internal static]",
+      "ok": false,
+      "error": "System.ArgumentException: futopt streaming does not support bogus (supported: v1.0, v1.1)."
+    },
+    {
+      "case": "BuildStreamingUrl(wss://express.fugle.tw/marketdata, futopt, null) [internal static]",
+      "ok": true,
+      "result": "wss://express.fugle.tw/marketdata/v1.1/futopt/streaming"
+    },
+    {
+      "case": "BuildStreamingUrl(wss://express.fugle.tw/marketdata/, futopt, null) [internal static]",
+      "ok": true,
+      "result": "wss://express.fugle.tw/marketdata/v1.1/futopt/streaming"
+    },
+    {
+      "case": "BuildStreamingUrl(wss://express.fugle.tw/marketdata/v9.9, futopt, null) [internal static]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must not include a version segment (found '/v9.9'). Pass the host and path prefix only: 'wss://express.fugle.tw/marketdata'. The version comes from the versions option, e.g. new WebsocketVersionOptions { FutOpt = \"v1.1\" }."
+    },
+    {
+      "case": "BuildStreamingUrl(ws://127.0.0.1:9/marketdata, futopt, null) [internal static]",
+      "ok": true,
+      "result": "ws://127.0.0.1:9/marketdata/v1.1/futopt/streaming"
+    },
+    {
+      "case": "BuildStreamingUrl(https://api.fugle.tw/marketdata, futopt, null) [internal static]",
+      "ok": true,
+      "result": "https://api.fugle.tw/marketdata/v1.1/futopt/streaming"
+    },
+    {
+      "case": "BuildStreamingUrl(null, futopt, v1.0) [internal static]",
+      "ok": false,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "case": "BuildStreamingUrl(null, futopt, v1.1) [internal static]",
+      "ok": false,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "case": "BuildStreamingUrl(null, stock, null) [internal static]",
+      "ok": false,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "case": "BuildStreamingUrl(null, stock, bogus) [internal static]",
+      "ok": false,
+      "error": "System.ArgumentException: stock streaming does not support bogus (supported: v1.0)."
+    },
+    {
+      "case": "BuildStreamingUrl(wss://express.fugle.tw/marketdata, stock, null) [internal static]",
+      "ok": true,
+      "result": "wss://express.fugle.tw/marketdata/v1.0/stock/streaming"
+    },
+    {
+      "case": "BuildStreamingUrl(wss://express.fugle.tw/marketdata/, stock, null) [internal static]",
+      "ok": true,
+      "result": "wss://express.fugle.tw/marketdata/v1.0/stock/streaming"
+    },
+    {
+      "case": "BuildStreamingUrl(wss://express.fugle.tw/marketdata/v9.9, stock, null) [internal static]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must not include a version segment (found '/v9.9'). Pass the host and path prefix only: 'wss://express.fugle.tw/marketdata'. The version comes from the versions option, e.g. new WebsocketVersionOptions { FutOpt = \"v1.1\" }."
+    },
+    {
+      "case": "BuildStreamingUrl(ws://127.0.0.1:9/marketdata, stock, null) [internal static]",
+      "ok": true,
+      "result": "ws://127.0.0.1:9/marketdata/v1.0/stock/streaming"
+    },
+    {
+      "case": "BuildStreamingUrl(https://api.fugle.tw/marketdata, stock, null) [internal static]",
+      "ok": true,
+      "result": "https://api.fugle.tw/marketdata/v1.0/stock/streaming"
+    },
+    {
+      "case": "BuildStreamingUrl(null, stock, v1.0) [internal static]",
+      "ok": false,
+      "error": "System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "case": "FugleWebsocketClientFactory.Create(\"PARITY-TOKEN\" (dummy, never connected), Mode.Speed, versions=null, baseUrl=null) [public static, construct only]",
+      "ok": true,
+      "result": {
+        "stockUri": "wss://express.fugle.tw/marketdata/v1.0/stock/streaming",
+        "stockToken": "PARITY-TOKEN",
+        "stockIsConnected": false,
+        "futoptUri": "wss://express.fugle.tw/marketdata/v1.1/futopt/streaming",
+        "futoptToken": "PARITY-TOKEN",
+        "futoptIsConnected": false
+      }
+    },
+    {
+      "case": "FugleWebsocketClientFactory.Create(\"PARITY-TOKEN\" (dummy, never connected), Mode.Speed, versions={Stock=null,FutOpt=null}, baseUrl=null) [public static, construct only]",
+      "ok": true,
+      "result": {
+        "stockUri": "wss://express.fugle.tw/marketdata/v1.0/stock/streaming",
+        "stockToken": "PARITY-TOKEN",
+        "stockIsConnected": false,
+        "futoptUri": "wss://express.fugle.tw/marketdata/v1.1/futopt/streaming",
+        "futoptToken": "PARITY-TOKEN",
+        "futoptIsConnected": false
+      }
+    },
+    {
+      "case": "FugleWebsocketClientFactory.Create(\"PARITY-TOKEN\" (dummy, never connected), Mode.Speed, versions={Stock=bogus,FutOpt=bogus}, baseUrl=null) [public static, construct only]",
+      "ok": false,
+      "error": "System.ArgumentException: stock streaming does not support bogus (supported: v1.0)."
+    },
+    {
+      "case": "FugleWebsocketClientFactory.Create(\"PARITY-TOKEN\" (dummy, never connected), Mode.Speed, versions=null, baseUrl=loopback) [public static, construct only]",
+      "ok": true,
+      "result": {
+        "stockUri": "wss://127.0.0.1:9/marketdata/v1.0/stock/streaming",
+        "stockToken": "PARITY-TOKEN",
+        "stockIsConnected": false,
+        "futoptUri": "wss://127.0.0.1:9/marketdata/v1.1/futopt/streaming",
+        "futoptToken": "PARITY-TOKEN",
+        "futoptIsConnected": false
+      }
+    },
+    {
+      "case": "FugleWebsocketClientFactory.Create(\"PARITY-TOKEN\" (dummy, never connected), Mode.Speed, versions=null, baseUrl=versioned) [public static, construct only]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must not include a version segment (found '/v1.0'). Pass the host and path prefix only: 'wss://express.fugle.tw/marketdata'. The version comes from the versions option, e.g. new WebsocketVersionOptions { FutOpt = \"v1.1\" }."
+    },
+    {
+      "case": "FugleWebsocketClientFactory.Create(\"PARITY-TOKEN\" (dummy, never connected), Mode.Speed, versions=null, baseUrl=https) [public static, construct only]",
+      "ok": true,
+      "result": {
+        "stockUri": "https://api.fugle.tw/marketdata/v1.0/stock/streaming",
+        "stockToken": "PARITY-TOKEN",
+        "stockIsConnected": false,
+        "futoptUri": "https://api.fugle.tw/marketdata/v1.1/futopt/streaming",
+        "futoptToken": "PARITY-TOKEN",
+        "futoptIsConnected": false
+      }
+    },
+    {
+      "case": "FugleWebsocketClientFactory.Create(\"PARITY-TOKEN\" (dummy, never connected), Mode.Normal, versions=null, baseUrl=null) [public static, construct only]",
+      "ok": true,
+      "result": {
+        "stockUri": "wss://fubon-api.fugle.tw/marketdata/v1.0/stock/streaming",
+        "stockToken": "PARITY-TOKEN",
+        "stockIsConnected": false,
+        "futoptUri": "wss://fubon-api.fugle.tw/marketdata/v1.1/futopt/streaming",
+        "futoptToken": "PARITY-TOKEN",
+        "futoptIsConnected": false
+      }
+    },
+    {
+      "case": "FugleWebsocketClientFactory.Create(\"PARITY-TOKEN\" (dummy, never connected), Mode.Normal, versions={Stock=null,FutOpt=null}, baseUrl=null) [public static, construct only]",
+      "ok": true,
+      "result": {
+        "stockUri": "wss://fubon-api.fugle.tw/marketdata/v1.0/stock/streaming",
+        "stockToken": "PARITY-TOKEN",
+        "stockIsConnected": false,
+        "futoptUri": "wss://fubon-api.fugle.tw/marketdata/v1.1/futopt/streaming",
+        "futoptToken": "PARITY-TOKEN",
+        "futoptIsConnected": false
+      }
+    },
+    {
+      "case": "FugleWebsocketClientFactory.Create(\"PARITY-TOKEN\" (dummy, never connected), Mode.Normal, versions={Stock=bogus,FutOpt=bogus}, baseUrl=null) [public static, construct only]",
+      "ok": false,
+      "error": "System.ArgumentException: stock streaming does not support bogus (supported: v1.0)."
+    },
+    {
+      "case": "FugleWebsocketClientFactory.Create(\"PARITY-TOKEN\" (dummy, never connected), Mode.Normal, versions=null, baseUrl=loopback) [public static, construct only]",
+      "ok": true,
+      "result": {
+        "stockUri": "wss://127.0.0.1:9/marketdata/v1.0/stock/streaming",
+        "stockToken": "PARITY-TOKEN",
+        "stockIsConnected": false,
+        "futoptUri": "wss://127.0.0.1:9/marketdata/v1.1/futopt/streaming",
+        "futoptToken": "PARITY-TOKEN",
+        "futoptIsConnected": false
+      }
+    },
+    {
+      "case": "FugleWebsocketClientFactory.Create(\"PARITY-TOKEN\" (dummy, never connected), Mode.Normal, versions=null, baseUrl=versioned) [public static, construct only]",
+      "ok": false,
+      "error": "System.ArgumentException: baseUrl must not include a version segment (found '/v1.0'). Pass the host and path prefix only: 'wss://express.fugle.tw/marketdata'. The version comes from the versions option, e.g. new WebsocketVersionOptions { FutOpt = \"v1.1\" }."
+    },
+    {
+      "case": "FugleWebsocketClientFactory.Create(\"PARITY-TOKEN\" (dummy, never connected), Mode.Normal, versions=null, baseUrl=https) [public static, construct only]",
+      "ok": true,
+      "result": {
+        "stockUri": "https://api.fugle.tw/marketdata/v1.0/stock/streaming",
+        "stockToken": "PARITY-TOKEN",
+        "stockIsConnected": false,
+        "futoptUri": "https://api.fugle.tw/marketdata/v1.1/futopt/streaming",
+        "futoptToken": "PARITY-TOKEN",
+        "futoptIsConnected": false
+      }
+    },
+    {
+      "case": "FugleWebsocketClientFactory.Create(\"PARITY-TOKEN\" (dummy, never connected), Mode.Speed, versions={Stock=v1.0,FutOpt=v1.0}, null) [construct only]",
+      "ok": true,
+      "result": {
+        "stockUri": "wss://express.fugle.tw/marketdata/v1.0/stock/streaming",
+        "futoptUri": "wss://express.fugle.tw/marketdata/v1.0/futopt/streaming"
+      }
+    },
+    {
+      "case": "FugleWebsocketClientFactory.Create(\"PARITY-TOKEN\" (dummy, never connected), Mode.Speed, versions={Stock=v1.0,FutOpt=v1.1}, null) [construct only]",
+      "ok": true,
+      "result": {
+        "stockUri": "wss://express.fugle.tw/marketdata/v1.0/stock/streaming",
+        "futoptUri": "wss://express.fugle.tw/marketdata/v1.1/futopt/streaming"
+      }
+    },
+    {
+      "case": "new MarketData(\"PARITY-TOKEN\" dummy, Mode.Speed, null, null) [construct only]",
+      "ok": true,
+      "result": {
+        "restStockUri": "https://api.fugle.tw/marketdata/",
+        "restFutOptUri": "https://api.fugle.tw/marketdata/",
+        "wsStockUri": "wss://express.fugle.tw/marketdata/v1.0/stock/streaming",
+        "wsFutOptUri": "wss://express.fugle.tw/marketdata/v1.1/futopt/streaming"
+      }
+    },
+    {
+      "case": "new MarketData(\"PARITY-TOKEN\" dummy, Mode.Normal, null, null) [construct only]",
+      "ok": true,
+      "result": {
+        "restStockUri": "https://api.fugle.tw/marketdata/",
+        "restFutOptUri": "https://api.fugle.tw/marketdata/",
+        "wsStockUri": "wss://fubon-api.fugle.tw/marketdata/v1.0/stock/streaming",
+        "wsFutOptUri": "wss://fubon-api.fugle.tw/marketdata/v1.1/futopt/streaming"
+      }
+    }
+  ],
+  "queryStringCases": [
+    {
+      "case": "FugleMarketData.QueryModels.FuOpt.Historical.DailyRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.FuOpt.Historical.DailyRequest",
+          "ContractMonth": null,
+          "Date": null,
+          "Session": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.FuOpt.Historical.DailyRequest",
+          "ContractMonth": "parity",
+          "Date": "12/01/2026 00:00:00",
+          "Session": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.TradeSession",
+            "name": "AfterHours",
+            "value": 0
+          }
+        },
+        "fixedToQueryString": "?date=2026-12-01&session=afterhours&contractMonth=parity",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?date=2026-12-01&session=afterhours&contractMonth=parity",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&date=2026-12-01&session=afterhours&contractMonth=parity"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+          "CallPut": null,
+          "ContractMonth": null,
+          "Fields": null,
+          "From": null,
+          "Session": null,
+          "Sort": null,
+          "StrikePrice": null,
+          "TimeFrame": null,
+          "To": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+          "CallPut": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.FutOptCallPut",
+            "name": "Put",
+            "value": 1
+          },
+          "ContractMonth": "parity",
+          "Fields": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalFieldsType",
+            "name": "Open",
+            "value": 1
+          },
+          "From": "12/01/2026 00:00:00",
+          "Session": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.TradeSession",
+            "name": "AfterHours",
+            "value": 0
+          },
+          "Sort": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalSortType",
+            "name": "Desc",
+            "value": 1
+          },
+          "StrikePrice": 12.5,
+          "TimeFrame": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalTimeFrame",
+            "name": "Week",
+            "value": 1
+          },
+          "To": "12/01/2026 00:00:00"
+        },
+        "fixedToQueryString": "?from=2026-12-01&to=2026-12-01&timeframe=W&fields=open&contractMonth=parity&sort=desc&session=afterhours&strikePrice=12.5&callPut=PUT",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?from=2026-12-01&to=2026-12-01&timeframe=W&fields=open&contractMonth=parity&sort=desc&session=afterhours&strikePrice=12.5&callPut=PUT",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&from=2026-12-01&to=2026-12-01&timeframe=W&fields=open&contractMonth=parity&sort=desc&session=afterhours&strikePrice=12.5&callPut=PUT"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest",
+          "Session": null,
+          "TimeFrame": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest",
+          "Session": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.TradeSession",
+            "name": "AfterHours",
+            "value": 0
+          },
+          "TimeFrame": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesTimeFrame",
+            "name": "OneMin",
+            "value": 1
+          }
+        },
+        "fixedToQueryString": "?session=afterhours&timeframe=1",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?session=afterhours&timeframe=1",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&session=afterhours&timeframe=1"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+          "ContractType": null,
+          "Exchange": null,
+          "ProductStatus": null,
+          "Session": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+          "ContractType": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.ContractType",
+            "name": "R",
+            "value": 1
+          },
+          "Exchange": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.FutOptExchangeType",
+            "name": "TaiFex",
+            "value": 0
+          },
+          "ProductStatus": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductStatus",
+            "name": "P",
+            "value": 1
+          },
+          "Session": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.SessionType",
+            "name": "AfterHours",
+            "value": 1
+          }
+        },
+        "fixedToQueryString": "?exchange=TAIFEX&session=AFTERHOURS&contractType=R&status=P",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?exchange=TAIFEX&session=AFTERHOURS&contractType=R&status=P",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&exchange=TAIFEX&session=AFTERHOURS&contractType=R&status=P"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest",
+          "Session": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest",
+          "Session": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.TradeSession",
+            "name": "AfterHours",
+            "value": 0
+          }
+        },
+        "fixedToQueryString": "?session=afterhours",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?session=afterhours",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&session=afterhours"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.FuOpt.Intraday.TickersRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.TickersRequest",
+          "ContractType": null,
+          "Exchange": null,
+          "IsSpread": null,
+          "Product": null,
+          "Session": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.TickersRequest",
+          "ContractType": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.ContractType",
+            "name": "R",
+            "value": 1
+          },
+          "Exchange": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.FutOptExchangeType",
+            "name": "TaiFex",
+            "value": 0
+          },
+          "IsSpread": true,
+          "Product": "TXF",
+          "Session": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.SessionType",
+            "name": "AfterHours",
+            "value": 1
+          }
+        },
+        "fixedToQueryString": "?isSpread=true&exchange=TAIFEX&session=AFTERHOURS&product=TXF&contractType=R",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?isSpread=true&exchange=TAIFEX&session=AFTERHOURS&product=TXF&contractType=R",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&isSpread=true&exchange=TAIFEX&session=AFTERHOURS&product=TXF&contractType=R"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.FuOpt.Intraday.TradesRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.TradesRequest",
+          "IsTrial": null,
+          "Limit": null,
+          "Offset": null,
+          "Session": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.TradesRequest",
+          "IsTrial": true,
+          "Limit": 5,
+          "Offset": 5,
+          "Session": {
+            "$enum": "FugleMarketData.QueryModels.FuOpt.TradeSession",
+            "name": "AfterHours",
+            "value": 0
+          }
+        },
+        "fixedToQueryString": "?isTrial=true&session=afterhours&offset=5&limit=5",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?isTrial=true&session=afterhours&offset=5&limit=5",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&isTrial=true&session=afterhours&offset=5&limit=5"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest",
+          "EndDate": null,
+          "Sort": null,
+          "StartDate": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest",
+          "EndDate": "12/01/2026 00:00:00",
+          "Sort": {
+            "$enum": "FugleMarketData.QueryModels.Stock.CorporateActions.SortType",
+            "name": "Desc",
+            "value": 1
+          },
+          "StartDate": "12/01/2026 00:00:00"
+        },
+        "fixedToQueryString": "?start_date=2026-12-01&end_date=2026-12-01&sort=desc",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?start_date=2026-12-01&end_date=2026-12-01&sort=desc",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&start_date=2026-12-01&end_date=2026-12-01&sort=desc"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+          "Adjusted": null,
+          "Fields": null,
+          "From": null,
+          "Sort": null,
+          "TimeFrame": null,
+          "To": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+          "Adjusted": true,
+          "Fields": {
+            "$enum": "FugleMarketData.QueryModels.FieldsType",
+            "name": "Open",
+            "value": 1
+          },
+          "From": "12/01/2026 00:00:00",
+          "Sort": {
+            "$enum": "FugleMarketData.QueryModels.Stock.History.SortType",
+            "name": "Desc",
+            "value": 1
+          },
+          "TimeFrame": {
+            "$enum": "FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame",
+            "name": "OneMin",
+            "value": 1
+          },
+          "To": "12/01/2026 00:00:00"
+        },
+        "fixedToQueryString": "?from=2026-12-01&to=2026-12-01&timeframe=1&fields=open&adjusted=true&sort=desc",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?from=2026-12-01&to=2026-12-01&timeframe=1&fields=open&adjusted=true&sort=desc",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&from=2026-12-01&to=2026-12-01&timeframe=1&fields=open&adjusted=true&sort=desc"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest",
+          "TimeFrame": null,
+          "Type": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest",
+          "TimeFrame": {
+            "$enum": "FugleMarketData.QueryModels.Stock.Intraday.IntradayTimeFrame",
+            "name": "OneMin",
+            "value": 1
+          },
+          "Type": {
+            "$enum": "FugleMarketData.QueryModels.TickerType",
+            "name": "OddLot",
+            "value": 0
+          }
+        },
+        "fixedToQueryString": "?type=oddlot&timeframe=1",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?type=oddlot&timeframe=1",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&type=oddlot&timeframe=1"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Intraday.QuoteRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Intraday.QuoteRequest",
+          "Type": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Intraday.QuoteRequest",
+          "Type": {
+            "$enum": "FugleMarketData.QueryModels.TickerType",
+            "name": "OddLot",
+            "value": 0
+          }
+        },
+        "fixedToQueryString": "?type=oddlot",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?type=oddlot",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&type=oddlot"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Intraday.TickerRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Intraday.TickerRequest",
+          "Type": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Intraday.TickerRequest",
+          "Type": {
+            "$enum": "FugleMarketData.QueryModels.TickerType",
+            "name": "OddLot",
+            "value": 0
+          }
+        },
+        "fixedToQueryString": "?type=oddlot",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?type=oddlot",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&type=oddlot"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Intraday.TickersRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Intraday.TickersRequest",
+          "Exchange": null,
+          "Industry": "",
+          "IsAttention": null,
+          "IsDisposition": null,
+          "IsHalted": null,
+          "IsNormal": null,
+          "Market": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Intraday.TickersRequest",
+          "Exchange": {
+            "$enum": "FugleMarketData.QueryModels.Stock.Intraday.ExchangeType",
+            "name": "TPEx",
+            "value": 1
+          },
+          "Industry": "a b&c=d",
+          "IsAttention": true,
+          "IsDisposition": true,
+          "IsHalted": true,
+          "IsNormal": true,
+          "Market": {
+            "$enum": "FugleMarketData.QueryModels.MarketType",
+            "name": "OTC",
+            "value": 1
+          }
+        },
+        "fixedToQueryString": "?exchange=TPEx&market=OTC&industry=a%20b%26c%3Dd&isNormal=true&isAttention=false&isDisposition=false&isHalted=true",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?exchange=TPEx&market=OTC&industry=a%20b%26c%3Dd&isNormal=true&isAttention=false&isDisposition=false&isHalted=true",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&exchange=TPEx&market=OTC&industry=a%20b%26c%3Dd&isNormal=true&isAttention=false&isDisposition=false&isHalted=true"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Intraday.TradeRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Intraday.TradeRequest",
+          "Limit": null,
+          "Offset": null,
+          "Type": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Intraday.TradeRequest",
+          "Limit": 5,
+          "Offset": 5,
+          "Type": {
+            "$enum": "FugleMarketData.QueryModels.TickerType",
+            "name": "OddLot",
+            "value": 0
+          }
+        },
+        "fixedToQueryString": "?type=oddlot&offset=5&limit=5",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?type=oddlot&offset=5&limit=5",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&type=oddlot&offset=5&limit=5"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Intraday.VolumeRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Intraday.VolumeRequest",
+          "Type": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Intraday.VolumeRequest",
+          "Type": {
+            "$enum": "FugleMarketData.QueryModels.TickerType",
+            "name": "OddLot",
+            "value": 0
+          }
+        },
+        "fixedToQueryString": "?type=oddlot",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?type=oddlot",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&type=oddlot"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Ownership.DirectorHoldingsRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Ownership.DirectorHoldingsRequest",
+          "From": null,
+          "Sort": null,
+          "To": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Ownership.DirectorHoldingsRequest",
+          "From": "12/01/2026 00:00:00",
+          "Sort": {
+            "$enum": "FugleMarketData.QueryModels.Stock.History.SortType",
+            "name": "Desc",
+            "value": 1
+          },
+          "To": "12/01/2026 00:00:00"
+        },
+        "fixedToQueryString": "?from=2026-12-01&to=2026-12-01&sort=desc",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?from=2026-12-01&to=2026-12-01&sort=desc",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&from=2026-12-01&to=2026-12-01&sort=desc"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Ownership.EtfHoldingsRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Ownership.EtfHoldingsRequest",
+          "From": null,
+          "Sort": null,
+          "To": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Ownership.EtfHoldingsRequest",
+          "From": "12/01/2026 00:00:00",
+          "Sort": {
+            "$enum": "FugleMarketData.QueryModels.Stock.History.SortType",
+            "name": "Desc",
+            "value": 1
+          },
+          "To": "12/01/2026 00:00:00"
+        },
+        "fixedToQueryString": "?from=2026-12-01&to=2026-12-01&sort=desc",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?from=2026-12-01&to=2026-12-01&sort=desc",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&from=2026-12-01&to=2026-12-01&sort=desc"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Ownership.InstitutionalTradesRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Ownership.InstitutionalTradesRequest",
+          "From": null,
+          "Sort": null,
+          "To": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Ownership.InstitutionalTradesRequest",
+          "From": "12/01/2026 00:00:00",
+          "Sort": {
+            "$enum": "FugleMarketData.QueryModels.Stock.History.SortType",
+            "name": "Desc",
+            "value": 1
+          },
+          "To": "12/01/2026 00:00:00"
+        },
+        "fixedToQueryString": "?from=2026-12-01&to=2026-12-01&sort=desc",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?from=2026-12-01&to=2026-12-01&sort=desc",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&from=2026-12-01&to=2026-12-01&sort=desc"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Ownership.TdccDistributionRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Ownership.TdccDistributionRequest",
+          "From": null,
+          "Sort": null,
+          "To": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Ownership.TdccDistributionRequest",
+          "From": "12/01/2026 00:00:00",
+          "Sort": {
+            "$enum": "FugleMarketData.QueryModels.Stock.History.SortType",
+            "name": "Desc",
+            "value": 1
+          },
+          "To": "12/01/2026 00:00:00"
+        },
+        "fixedToQueryString": "?from=2026-12-01&to=2026-12-01&sort=desc",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?from=2026-12-01&to=2026-12-01&sort=desc",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&from=2026-12-01&to=2026-12-01&sort=desc"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Snapshot.MoverRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Snapshot.MoverRequest",
+          "Operation": null,
+          "Price": null
+        },
+        "defaultToQueryString": "",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Snapshot.MoverRequest",
+          "Operation": {
+            "$enum": "FugleMarketData.QueryModels.Stock.Snapshot.OperationType",
+            "name": "GreaterThanOrEqual",
+            "value": 1
+          },
+          "Price": 12.5
+        },
+        "fixedToQueryString": "?gte=12.5",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?gte=12.5",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&gte=12.5"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Technical.BbRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Technical.BbRequest",
+          "From": null,
+          "Period": 0,
+          "TimeFrame": null,
+          "To": null
+        },
+        "defaultToQueryString": "?period=0",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Technical.BbRequest",
+          "From": "12/01/2026 00:00:00",
+          "Period": 5,
+          "TimeFrame": {
+            "$enum": "FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame",
+            "name": "OneMin",
+            "value": 1
+          },
+          "To": "12/01/2026 00:00:00"
+        },
+        "fixedToQueryString": "?from=2026-12-01&to=2026-12-01&timeframe=1&period=5",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?from=2026-12-01&to=2026-12-01&timeframe=1&period=5",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&from=2026-12-01&to=2026-12-01&timeframe=1&period=5"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Technical.KdjRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Technical.KdjRequest",
+          "DPeriod": 0,
+          "From": null,
+          "KPeriod": 0,
+          "RPeriod": 0,
+          "TimeFrame": null,
+          "To": null
+        },
+        "defaultToQueryString": "?rPeriod=0&kPeriod=0&dPeriod=0",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Technical.KdjRequest",
+          "DPeriod": 5,
+          "From": "12/01/2026 00:00:00",
+          "KPeriod": 5,
+          "RPeriod": 5,
+          "TimeFrame": {
+            "$enum": "FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame",
+            "name": "OneMin",
+            "value": 1
+          },
+          "To": "12/01/2026 00:00:00"
+        },
+        "fixedToQueryString": "?from=2026-12-01&to=2026-12-01&timeframe=1&rPeriod=5&kPeriod=5&dPeriod=5",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?from=2026-12-01&to=2026-12-01&timeframe=1&rPeriod=5&kPeriod=5&dPeriod=5",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&from=2026-12-01&to=2026-12-01&timeframe=1&rPeriod=5&kPeriod=5&dPeriod=5"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Technical.MacdRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Technical.MacdRequest",
+          "Fast": 0,
+          "From": null,
+          "Signal": 0,
+          "Slow": 0,
+          "TimeFrame": null,
+          "To": null
+        },
+        "defaultToQueryString": "?fast=0&slow=0&signal=0",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Technical.MacdRequest",
+          "Fast": 5,
+          "From": "12/01/2026 00:00:00",
+          "Signal": 5,
+          "Slow": 5,
+          "TimeFrame": {
+            "$enum": "FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame",
+            "name": "OneMin",
+            "value": 1
+          },
+          "To": "12/01/2026 00:00:00"
+        },
+        "fixedToQueryString": "?from=2026-12-01&to=2026-12-01&timeframe=1&fast=5&slow=5&signal=5",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?from=2026-12-01&to=2026-12-01&timeframe=1&fast=5&slow=5&signal=5",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&from=2026-12-01&to=2026-12-01&timeframe=1&fast=5&slow=5&signal=5"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Technical.RsiRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Technical.RsiRequest",
+          "From": null,
+          "Period": 0,
+          "TimeFrame": null,
+          "To": null
+        },
+        "defaultToQueryString": "?period=0",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Technical.RsiRequest",
+          "From": "12/01/2026 00:00:00",
+          "Period": 5,
+          "TimeFrame": {
+            "$enum": "FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame",
+            "name": "OneMin",
+            "value": 1
+          },
+          "To": "12/01/2026 00:00:00"
+        },
+        "fixedToQueryString": "?from=2026-12-01&to=2026-12-01&timeframe=1&period=5",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?from=2026-12-01&to=2026-12-01&timeframe=1&period=5",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&from=2026-12-01&to=2026-12-01&timeframe=1&period=5"
+      }
+    },
+    {
+      "case": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+      "ok": true,
+      "result": {
+        "defaultProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+          "From": null,
+          "Period": 0,
+          "TimeFrame": null,
+          "To": null
+        },
+        "defaultToQueryString": "?period=0",
+        "fixedProperties": {
+          "$type": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+          "From": "12/01/2026 00:00:00",
+          "Period": 5,
+          "TimeFrame": {
+            "$enum": "FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame",
+            "name": "OneMin",
+            "value": 1
+          },
+          "To": "12/01/2026 00:00:00"
+        },
+        "fixedToQueryString": "?from=2026-12-01&to=2026-12-01&timeframe=1&period=5",
+        "fixedToQueryStringWithUri": "https://example.invalid/path?from=2026-12-01&to=2026-12-01&timeframe=1&period=5",
+        "fixedToQueryStringWithUriAndQuery": "https://example.invalid/path?x=1&from=2026-12-01&to=2026-12-01&timeframe=1&period=5"
+      }
+    }
+  ],
+  "restEndpointCapture": [
+    {
+      "client": "FugleMarketData.HttpClient.FugleStockHttpClient",
+      "uri": "https://api.fugle.tw/marketdata/",
+      "tokenProperty": "PARITY-TOKEN"
+    },
+    {
+      "case": "FugleStockHttpClient.CorporateActions.CapitalChanges",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest",
+              "EndDate": "12/01/2026 00:00:00",
+              "Sort": {
+                "$enum": "FugleMarketData.QueryModels.Stock.CorporateActions.SortType",
+                "name": "Desc",
+                "value": 1
+              },
+              "StartDate": "12/01/2026 00:00:00"
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/corporate-actions/capital-changes?start_date=2026-12-01&end_date=2026-12-01&sort=desc",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.CorporateActions.Dividends",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest",
+              "EndDate": "12/01/2026 00:00:00",
+              "Sort": {
+                "$enum": "FugleMarketData.QueryModels.Stock.CorporateActions.SortType",
+                "name": "Desc",
+                "value": 1
+              },
+              "StartDate": "12/01/2026 00:00:00"
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/corporate-actions/dividends?start_date=2026-12-01&end_date=2026-12-01&sort=desc",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.CorporateActions.ListingApplicants",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest",
+              "EndDate": "12/01/2026 00:00:00",
+              "Sort": {
+                "$enum": "FugleMarketData.QueryModels.Stock.CorporateActions.SortType",
+                "name": "Desc",
+                "value": 1
+              },
+              "StartDate": "12/01/2026 00:00:00"
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/corporate-actions/listing-applicants?start_date=2026-12-01&end_date=2026-12-01&sort=desc",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.History.Candles",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+              "Adjusted": true,
+              "Fields": {
+                "$enum": "FugleMarketData.QueryModels.FieldsType",
+                "name": "Open",
+                "value": 1
+              },
+              "From": "12/01/2026 00:00:00",
+              "Sort": {
+                "$enum": "FugleMarketData.QueryModels.Stock.History.SortType",
+                "name": "Desc",
+                "value": 1
+              },
+              "TimeFrame": {
+                "$enum": "FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame",
+                "name": "OneMin",
+                "value": 1
+              },
+              "To": "12/01/2026 00:00:00"
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/historical/candles/2330?from=2026-12-01&to=2026-12-01&timeframe=1&fields=open&adjusted=true&sort=desc",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.History.Stats",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/historical/stats/2330",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Intraday.Candles",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest",
+              "TimeFrame": {
+                "$enum": "FugleMarketData.QueryModels.Stock.Intraday.IntradayTimeFrame",
+                "name": "OneMin",
+                "value": 1
+              },
+              "Type": {
+                "$enum": "FugleMarketData.QueryModels.TickerType",
+                "name": "OddLot",
+                "value": 0
+              }
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/intraday/candles/2330?type=oddlot&timeframe=1",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Intraday.Quote",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Intraday.QuoteRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Intraday.QuoteRequest",
+              "Type": {
+                "$enum": "FugleMarketData.QueryModels.TickerType",
+                "name": "OddLot",
+                "value": 0
+              }
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/intraday/quote/2330?type=oddlot",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Intraday.Ticker",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Intraday.TickerRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Intraday.TickerRequest",
+              "Type": {
+                "$enum": "FugleMarketData.QueryModels.TickerType",
+                "name": "OddLot",
+                "value": 0
+              }
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/intraday/ticker/2330?type=oddlot",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Intraday.Tickers",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "type",
+            "type": "FugleMarketData.QueryModels.Stock.Intraday.TickersType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.Stock.Intraday.TickersType",
+              "name": "Equity",
+              "value": 0
+            }
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Intraday.TickersRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Intraday.TickersRequest",
+              "Exchange": {
+                "$enum": "FugleMarketData.QueryModels.Stock.Intraday.ExchangeType",
+                "name": "TPEx",
+                "value": 1
+              },
+              "Industry": "a b&c=d",
+              "IsAttention": false,
+              "IsDisposition": false,
+              "IsHalted": true,
+              "IsNormal": true,
+              "Market": {
+                "$enum": "FugleMarketData.QueryModels.MarketType",
+                "name": "OTC",
+                "value": 1
+              }
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/intraday/tickers?type=EQUITY&exchange=TPEx&market=OTC&industry=a%20b%26c%3Dd&isNormal=true&isAttention=false&isDisposition=false&isHalted=true",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Intraday.Trades",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Intraday.TradeRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Intraday.TradeRequest",
+              "Limit": 5,
+              "Offset": 5,
+              "Type": {
+                "$enum": "FugleMarketData.QueryModels.TickerType",
+                "name": "OddLot",
+                "value": 0
+              }
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/intraday/trades/2330?type=oddlot&offset=5&limit=5",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Intraday.Volume",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Intraday.VolumeRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Intraday.VolumeRequest",
+              "Type": {
+                "$enum": "FugleMarketData.QueryModels.TickerType",
+                "name": "OddLot",
+                "value": 0
+              }
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/intraday/volumes/2330?type=oddlot",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Ownership.DirectorHoldings",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Ownership.DirectorHoldingsRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Ownership.DirectorHoldingsRequest",
+              "From": "12/01/2026 00:00:00",
+              "Sort": {
+                "$enum": "FugleMarketData.QueryModels.Stock.History.SortType",
+                "name": "Desc",
+                "value": 1
+              },
+              "To": "12/01/2026 00:00:00"
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/ownership/director-holdings/2330?from=2026-12-01&to=2026-12-01&sort=desc",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Ownership.EtfHoldings",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Ownership.EtfHoldingsRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Ownership.EtfHoldingsRequest",
+              "From": "12/01/2026 00:00:00",
+              "Sort": {
+                "$enum": "FugleMarketData.QueryModels.Stock.History.SortType",
+                "name": "Desc",
+                "value": 1
+              },
+              "To": "12/01/2026 00:00:00"
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/ownership/etf-holdings/2330?from=2026-12-01&to=2026-12-01&sort=desc",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Ownership.InstitutionalTrades",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Ownership.InstitutionalTradesRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Ownership.InstitutionalTradesRequest",
+              "From": "12/01/2026 00:00:00",
+              "Sort": {
+                "$enum": "FugleMarketData.QueryModels.Stock.History.SortType",
+                "name": "Desc",
+                "value": 1
+              },
+              "To": "12/01/2026 00:00:00"
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/ownership/institutional-trades/2330?from=2026-12-01&to=2026-12-01&sort=desc",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Ownership.TdccDistribution",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Ownership.TdccDistributionRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Ownership.TdccDistributionRequest",
+              "From": "12/01/2026 00:00:00",
+              "Sort": {
+                "$enum": "FugleMarketData.QueryModels.Stock.History.SortType",
+                "name": "Desc",
+                "value": 1
+              },
+              "To": "12/01/2026 00:00:00"
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/ownership/tdcc-distribution/2330?from=2026-12-01&to=2026-12-01&sort=desc",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Snapshot.Actives",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "market",
+            "type": "FugleMarketData.QueryModels.MarketType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.MarketType",
+              "name": "TSE",
+              "value": 0
+            }
+          },
+          {
+            "name": "trade",
+            "type": "FugleMarketData.QueryModels.TradeType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.TradeType",
+              "name": "Volume",
+              "value": 0
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/actives/TSE?trade=volume",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Snapshot.Movers",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "market",
+            "type": "FugleMarketData.QueryModels.MarketType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.MarketType",
+              "name": "TSE",
+              "value": 0
+            }
+          },
+          {
+            "name": "direction",
+            "type": "FugleMarketData.QueryModels.DirectionType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.DirectionType",
+              "name": "Up",
+              "value": 0
+            }
+          },
+          {
+            "name": "change",
+            "type": "FugleMarketData.QueryModels.ChangeType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.ChangeType",
+              "name": "Percent",
+              "value": 0
+            }
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Snapshot.MoverRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Snapshot.MoverRequest",
+              "Operation": {
+                "$enum": "FugleMarketData.QueryModels.Stock.Snapshot.OperationType",
+                "name": "GreaterThanOrEqual",
+                "value": 1
+              },
+              "Price": 12.5
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/movers/TSE?direction=up&change=percent&gte=12.5",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Snapshot.Quotes",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "market",
+            "type": "FugleMarketData.QueryModels.MarketType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.MarketType",
+              "name": "TSE",
+              "value": 0
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/quotes/TSE",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Technical.Bb",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Technical.BbRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Technical.BbRequest",
+              "From": "12/01/2026 00:00:00",
+              "Period": 5,
+              "TimeFrame": {
+                "$enum": "FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame",
+                "name": "OneMin",
+                "value": 1
+              },
+              "To": "12/01/2026 00:00:00"
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/technical/bb/2330?from=2026-12-01&to=2026-12-01&timeframe=1&period=5",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Technical.Kdj",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Technical.KdjRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Technical.KdjRequest",
+              "DPeriod": 5,
+              "From": "12/01/2026 00:00:00",
+              "KPeriod": 5,
+              "RPeriod": 5,
+              "TimeFrame": {
+                "$enum": "FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame",
+                "name": "OneMin",
+                "value": 1
+              },
+              "To": "12/01/2026 00:00:00"
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/technical/kdj/2330?from=2026-12-01&to=2026-12-01&timeframe=1&rPeriod=5&kPeriod=5&dPeriod=5",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Technical.Macd",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Technical.MacdRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Technical.MacdRequest",
+              "Fast": 5,
+              "From": "12/01/2026 00:00:00",
+              "Signal": 5,
+              "Slow": 5,
+              "TimeFrame": {
+                "$enum": "FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame",
+                "name": "OneMin",
+                "value": 1
+              },
+              "To": "12/01/2026 00:00:00"
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/technical/macd/2330?from=2026-12-01&to=2026-12-01&timeframe=1&fast=5&slow=5&signal=5",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Technical.Rsi",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Technical.RsiRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Technical.RsiRequest",
+              "From": "12/01/2026 00:00:00",
+              "Period": 5,
+              "TimeFrame": {
+                "$enum": "FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame",
+                "name": "OneMin",
+                "value": 1
+              },
+              "To": "12/01/2026 00:00:00"
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/technical/rsi/2330?from=2026-12-01&to=2026-12-01&timeframe=1&period=5",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleStockHttpClient.Technical.Sma",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+              "From": "12/01/2026 00:00:00",
+              "Period": 5,
+              "TimeFrame": {
+                "$enum": "FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame",
+                "name": "OneMin",
+                "value": 1
+              },
+              "To": "12/01/2026 00:00:00"
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/technical/sma/2330?from=2026-12-01&to=2026-12-01&timeframe=1&period=5",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "client": "FugleMarketData.HttpClient.FugleFutOptHttpClient",
+      "uri": "https://api.fugle.tw/marketdata/",
+      "tokenProperty": "PARITY-TOKEN"
+    },
+    {
+      "case": "FugleFutOptHttpClient.Historical.Candles",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "product",
+            "type": "System.String",
+            "value": "TXF"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+              "CallPut": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.FutOptCallPut",
+                "name": "Put",
+                "value": 1
+              },
+              "ContractMonth": "parity",
+              "Fields": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalFieldsType",
+                "name": "Open",
+                "value": 1
+              },
+              "From": "12/01/2026 00:00:00",
+              "Session": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.TradeSession",
+                "name": "AfterHours",
+                "value": 0
+              },
+              "Sort": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalSortType",
+                "name": "Desc",
+                "value": 1
+              },
+              "StrikePrice": 12.5,
+              "TimeFrame": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalTimeFrame",
+                "name": "Week",
+                "value": 1
+              },
+              "To": "12/01/2026 00:00:00"
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/futopt/historical/candles/TXF?from=2026-12-01&to=2026-12-01&timeframe=W&fields=open&contractMonth=parity&sort=desc&session=afterhours&strikePrice=12.5&callPut=PUT",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleFutOptHttpClient.Historical.Daily",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "product",
+            "type": "System.String",
+            "value": "TXF"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.FuOpt.Historical.DailyRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.FuOpt.Historical.DailyRequest",
+              "ContractMonth": "parity",
+              "Date": "12/01/2026 00:00:00",
+              "Session": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.TradeSession",
+                "name": "AfterHours",
+                "value": 0
+              }
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/futopt/historical/daily/TXF?date=2026-12-01&session=afterhours&contractMonth=parity",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleFutOptHttpClient.Intraday.Candles",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest",
+              "Session": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.TradeSession",
+                "name": "AfterHours",
+                "value": 0
+              },
+              "TimeFrame": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesTimeFrame",
+                "name": "OneMin",
+                "value": 1
+              }
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/futopt/intraday/candles/2330?session=afterhours&timeframe=1",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleFutOptHttpClient.Intraday.Products",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "type",
+            "type": "FugleMarketData.QueryModels.FuOpt.FutOptType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.FuOpt.FutOptType",
+              "name": "Future",
+              "value": 0
+            }
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+              "ContractType": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.ContractType",
+                "name": "R",
+                "value": 1
+              },
+              "Exchange": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.FutOptExchangeType",
+                "name": "TaiFex",
+                "value": 0
+              },
+              "ProductStatus": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductStatus",
+                "name": "P",
+                "value": 1
+              },
+              "Session": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.SessionType",
+                "name": "AfterHours",
+                "value": 1
+              }
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/futopt/intraday/products?type=FUTURE&exchange=TAIFEX&session=AFTERHOURS&contractType=R&status=P",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleFutOptHttpClient.Intraday.Quote",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest",
+              "Session": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.TradeSession",
+                "name": "AfterHours",
+                "value": 0
+              }
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/futopt/intraday/quote/2330?session=afterhours",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleFutOptHttpClient.Intraday.Ticker",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest",
+              "Session": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.TradeSession",
+                "name": "AfterHours",
+                "value": 0
+              }
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/futopt/intraday/ticker/2330?session=afterhours",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleFutOptHttpClient.Intraday.Tickers",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "type",
+            "type": "FugleMarketData.QueryModels.FuOpt.FutOptType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.FuOpt.FutOptType",
+              "name": "Future",
+              "value": 0
+            }
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.FuOpt.Intraday.TickersRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.TickersRequest",
+              "ContractType": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.ContractType",
+                "name": "R",
+                "value": 1
+              },
+              "Exchange": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.FutOptExchangeType",
+                "name": "TaiFex",
+                "value": 0
+              },
+              "IsSpread": true,
+              "Product": "TXF",
+              "Session": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.SessionType",
+                "name": "AfterHours",
+                "value": 1
+              }
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/futopt/intraday/tickers?type=FUTURE&isSpread=true&exchange=TAIFEX&session=AFTERHOURS&product=TXF&contractType=R",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleFutOptHttpClient.Intraday.Trades",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.FuOpt.Intraday.TradesRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.TradesRequest",
+              "IsTrial": true,
+              "Limit": 5,
+              "Offset": 5,
+              "Session": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.TradeSession",
+                "name": "AfterHours",
+                "value": 0
+              }
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/futopt/intraday/trades/2330?isTrial=true&session=afterhours&offset=5&limit=5",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    },
+    {
+      "case": "FugleFutOptHttpClient.Intraday.Volumes",
+      "ok": true,
+      "result": {
+        "arguments": [
+          {
+            "name": "symbol",
+            "type": "System.String",
+            "value": "2330"
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest",
+            "value": {
+              "$type": "FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest",
+              "Session": {
+                "$enum": "FugleMarketData.QueryModels.FuOpt.TradeSession",
+                "name": "AfterHours",
+                "value": 0
+              }
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/futopt/intraday/volumes/2330?session=afterhours",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ],
+        "responseStatus": 200
+      }
+    }
+  ],
+  "speedModeGuardCases": [
+    {
+      "case": "FugleWebsocketStockClient.SpeedModeGuard(StockChannel.Trades) isSpeedMode=True [private]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "FugleWebsocketStockClient.SpeedModeGuard(StockChannel.Candles) isSpeedMode=True [private]",
+      "ok": false,
+      "error": "System.Exception: Not allow to subscribe aggregates and candles in speed mode"
+    },
+    {
+      "case": "FugleWebsocketStockClient.SpeedModeGuard(StockChannel.Books) isSpeedMode=True [private]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "FugleWebsocketStockClient.SpeedModeGuard(StockChannel.Aggregates) isSpeedMode=True [private]",
+      "ok": false,
+      "error": "System.Exception: Not allow to subscribe aggregates and candles in speed mode"
+    },
+    {
+      "case": "FugleWebsocketStockClient.SpeedModeGuard(StockChannel.Indices) isSpeedMode=True [private]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "FugleWebsocketStockClient.SpeedModeGuard(StockChannel.Trades) isSpeedMode=False [private]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "FugleWebsocketStockClient.SpeedModeGuard(StockChannel.Candles) isSpeedMode=False [private]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "FugleWebsocketStockClient.SpeedModeGuard(StockChannel.Books) isSpeedMode=False [private]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "FugleWebsocketStockClient.SpeedModeGuard(StockChannel.Aggregates) isSpeedMode=False [private]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "FugleWebsocketStockClient.SpeedModeGuard(StockChannel.Indices) isSpeedMode=False [private]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "FugleWebsocketFutOptClient.SpeedModeGuard(FutureOptionChannel.Trades) isSpeedMode=True [private]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "FugleWebsocketFutOptClient.SpeedModeGuard(FutureOptionChannel.Books) isSpeedMode=True [private]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "FugleWebsocketFutOptClient.SpeedModeGuard(FutureOptionChannel.Candles) isSpeedMode=True [private]",
+      "ok": false,
+      "error": "System.Exception: Not allow to subscribe aggregates and candles in speed mode"
+    },
+    {
+      "case": "FugleWebsocketFutOptClient.SpeedModeGuard(FutureOptionChannel.Aggregates) isSpeedMode=True [private]",
+      "ok": false,
+      "error": "System.Exception: Not allow to subscribe aggregates and candles in speed mode"
+    },
+    {
+      "case": "FugleWebsocketFutOptClient.SpeedModeGuard(FutureOptionChannel.Trades) isSpeedMode=False [private]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "FugleWebsocketFutOptClient.SpeedModeGuard(FutureOptionChannel.Books) isSpeedMode=False [private]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "FugleWebsocketFutOptClient.SpeedModeGuard(FutureOptionChannel.Candles) isSpeedMode=False [private]",
+      "ok": true,
+      "result": "<no exception>"
+    },
+    {
+      "case": "FugleWebsocketFutOptClient.SpeedModeGuard(FutureOptionChannel.Aggregates) isSpeedMode=False [private]",
+      "ok": true,
+      "result": "<no exception>"
+    }
+  ],
+  "eventNameConstants": {
+    "Subscribe": {
+      "type": "System.String",
+      "visibility": "internal",
+      "value": "subscribe"
+    },
+    "Unsubscribe": {
+      "type": "System.String",
+      "visibility": "internal",
+      "value": "unsubscribe"
+    },
+    "Ping": {
+      "type": "System.String",
+      "visibility": "internal",
+      "value": "ping"
+    },
+    "Auth": {
+      "type": "System.String",
+      "visibility": "internal",
+      "value": "auth"
+    }
+  },
+  "websocketLoopbackCapture": {
+    "case": "WS loopback capture (127.0.0.1 mock, dummy token)",
+    "ok": false,
+    "error": "System.AggregateException: One or more errors occurred. (Unable to connect to the remote server) <- System.Net.WebSockets.WebSocketException: Unable to connect to the remote server <- System.Net.Http.HttpRequestException: Received an invalid status line: 'muse: Other TCP connections is turned off for this assistant. To allow it, ask the user to open Muse settings -> Permissions -> Direct network protocols and switch other_tcp from Deny to Ask.'."
+  },
+  "authEvidence": {
+    "rest": "Header X-SDK-TOKEN: <token> on every captured REST request (see restEndpointCapture); no Authorization header.",
+    "websocket": "Auth is a WS message, not a header: IL strings show event=auth with data key sdkToken (FugleWebsocketClient.<Authenticated>b__36_0); exact frame in websocketLoopbackCapture when ok. Server success marker string: {\"event\":\"authenticated\"; auth failure marker: {\"event\":\"error\" with \"code\":1000."
+  },
+  "ilStringConstants": {
+    "FubonNeo.Sdk.FubonSDK": {
+      "InitRealtime": [
+        "normal",
+        "speed"
+      ]
+    },
+    "FugleMarketData.HttpClient.FugleHttpClientFactory": {
+      "get_Stock": [
+        "Stock client not initial"
+      ],
+      "get_FutureOption": [
+        "FutOpt client not initial"
+      ],
+      "Create": [
+        "token is required"
+      ]
+    },
+    "FugleMarketData.HttpClient.FutureOption.Historical": {
+      "Daily": [
+        "v1.0/futopt/historical/daily/"
+      ],
+      "Candles": [
+        "v1.0/futopt/historical/candles/"
+      ]
+    },
+    "FugleMarketData.HttpClient.FutureOption.Intraday": {
+      "Products": [
+        "v1.0/futopt/intraday/products?type="
+      ],
+      "Tickers": [
+        "v1.0/futopt/intraday/tickers?type="
+      ],
+      "Ticker": [
+        "v1.0/futopt/intraday/ticker/"
+      ],
+      "Quote": [
+        "v1.0/futopt/intraday/quote/"
+      ],
+      "Candles": [
+        "v1.0/futopt/intraday/candles/"
+      ],
+      "Trades": [
+        "v1.0/futopt/intraday/trades/"
+      ],
+      "Volumes": [
+        "v1.0/futopt/intraday/volumes/"
+      ]
+    },
+    "FugleMarketData.HttpClient.Stock.CorporateActions": {
+      "CapitalChanges": [
+        "v1.0/stock/corporate-actions/capital-changes",
+        ""
+      ],
+      "Dividends": [
+        "v1.0/stock/corporate-actions/dividends",
+        ""
+      ],
+      "ListingApplicants": [
+        "v1.0/stock/corporate-actions/listing-applicants",
+        ""
+      ]
+    },
+    "FugleMarketData.HttpClient.Stock.History": {
+      "Candles": [
+        "v1.0/stock/historical/candles/",
+        ""
+      ],
+      "Stats": [
+        "v1.0/stock/historical/stats/"
+      ]
+    },
+    "FugleMarketData.HttpClient.Stock.Intraday": {
+      "Tickers": [
+        "v1.0/stock/intraday/tickers?type="
+      ],
+      "Ticker": [
+        "v1.0/stock/intraday/ticker/",
+        ""
+      ],
+      "Quote": [
+        "v1.0/stock/intraday/quote/",
+        ""
+      ],
+      "Candles": [
+        "v1.0/stock/intraday/candles/",
+        ""
+      ],
+      "Trades": [
+        "v1.0/stock/intraday/trades/",
+        ""
+      ],
+      "Volume": [
+        "v1.0/stock/intraday/volumes/",
+        ""
+      ]
+    },
+    "FugleMarketData.HttpClient.Stock.Ownership": {
+      "EtfHoldings": [
+        "v1.0/stock/ownership/etf-holdings/",
+        ""
+      ],
+      "InstitutionalTrades": [
+        "v1.0/stock/ownership/institutional-trades/",
+        ""
+      ],
+      "DirectorHoldings": [
+        "v1.0/stock/ownership/director-holdings/",
+        ""
+      ],
+      "TdccDistribution": [
+        "v1.0/stock/ownership/tdcc-distribution/",
+        ""
+      ]
+    },
+    "FugleMarketData.HttpClient.Stock.Snapshot": {
+      "Quotes": [
+        "v1.0/stock/snapshot/quotes/"
+      ],
+      "Movers": [
+        "v1.0/stock/snapshot/movers/",
+        "?direction=",
+        "&change="
+      ],
+      "Actives": [
+        "v1.0/stock/snapshot/actives/",
+        "?trade="
+      ]
+    },
+    "FugleMarketData.HttpClient.Stock.Technical": {
+      "Sma": [
+        "v1.0/stock/technical/sma/",
+        ""
+      ],
+      "Rsi": [
+        "v1.0/stock/technical/rsi/",
+        ""
+      ],
+      "Kdj": [
+        "v1.0/stock/technical/kdj/",
+        ""
+      ],
+      "Macd": [
+        "v1.0/stock/technical/macd/",
+        ""
+      ],
+      "Bb": [
+        "v1.0/stock/technical/bb/",
+        ""
+      ]
+    },
+    "FugleMarketData.Lib.ArrayBufferWriterTool`1": {
+      "Advance": [
+        "count"
+      ],
+      "CheckAndResizeBuffer": [
+        "sizeHint"
+      ]
+    },
+    "FugleMarketData.QueryModels.BaseTickerRequest": {
+      "SetQuery": [
+        "type",
+        "oddlot"
+      ]
+    },
+    "FugleMarketData.QueryModels.FuOpt.Historical.DailyRequest": {
+      "SetQuery": [
+        "date",
+        "yyyy-MM-dd",
+        "session",
+        "contractMonth"
+      ]
+    },
+    "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest": {
+      "SetQuery": [
+        "from",
+        "yyyy-MM-dd",
+        "to",
+        "1",
+        "5",
+        "10",
+        "15",
+        "30",
+        "60",
+        "D",
+        "W",
+        "M",
+        "TimeFrame",
+        "timeframe",
+        ",",
+        "fields",
+        "contractMonth",
+        "sort",
+        "session",
+        "strikePrice",
+        "G29",
+        "callPut"
+      ]
+    },
+    "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest": {
+      "SetQuery": [
+        "session",
+        "timeframe"
+      ]
+    },
+    "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest": {
+      "SetQuery": [
+        "exchange",
+        "session",
+        "contractType",
+        "status"
+      ]
+    },
+    "FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest": {
+      "SetQuery": [
+        "session"
+      ]
+    },
+    "FugleMarketData.QueryModels.FuOpt.Intraday.TickersRequest": {
+      "SetQuery": [
+        "isSpread",
+        "false",
+        "true",
+        "exchange",
+        "session",
+        "product",
+        "contractType"
+      ]
+    },
+    "FugleMarketData.QueryModels.FuOpt.Intraday.TradesRequest": {
+      "SetQuery": [
+        "isTrial",
+        "false",
+        "true",
+        "session",
+        "offset",
+        "limit"
+      ]
+    },
+    "FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest": {
+      "SetQuery": [
+        "start_date",
+        "yyyy-MM-dd",
+        "end_date",
+        "sort"
+      ]
+    },
+    "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest": {
+      "SetQuery": [
+        "from",
+        "yyyy-MM-dd",
+        "to",
+        "timeframe",
+        ",",
+        "fields",
+        "adjusted",
+        "sort"
+      ]
+    },
+    "FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest": {
+      "SetQuery": [
+        "timeframe"
+      ]
+    },
+    "FugleMarketData.QueryModels.Stock.Intraday.TickersRequest": {
+      "SetQuery": [
+        "exchange",
+        "market",
+        "industry",
+        "isNormal",
+        "isAttention",
+        "isDisposition",
+        "isHalted"
+      ]
+    },
+    "FugleMarketData.QueryModels.Stock.Intraday.TradeRequest": {
+      "SetQuery": [
+        "offset",
+        "limit"
+      ]
+    },
+    "FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest": {
+      "SetQuery": [
+        "from",
+        "yyyy-MM-dd",
+        "to",
+        "sort"
+      ]
+    },
+    "FugleMarketData.QueryModels.Stock.Snapshot.MoverRequest": {
+      "SetQuery": [
+        "gt",
+        "gte",
+        "lt",
+        "lte",
+        "eq",
+        "Operation not implemented"
+      ]
+    },
+    "FugleMarketData.QueryModels.Stock.Technical.BbRequest": {
+      "SetQuery": [
+        "period"
+      ]
+    },
+    "FugleMarketData.QueryModels.Stock.Technical.KdjRequest": {
+      "SetQuery": [
+        "rPeriod",
+        "kPeriod",
+        "dPeriod"
+      ]
+    },
+    "FugleMarketData.QueryModels.Stock.Technical.MacdRequest": {
+      "SetQuery": [
+        "fast",
+        "slow",
+        "signal"
+      ]
+    },
+    "FugleMarketData.QueryModels.Stock.Technical.RsiRequest": {
+      "SetQuery": [
+        "period"
+      ]
+    },
+    "FugleMarketData.QueryModels.Stock.Technical.SmaRequest": {
+      "SetQuery": [
+        "period"
+      ]
+    },
+    "FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest": {
+      "SetQuery": [
+        "from",
+        "yyyy-MM-dd",
+        "to",
+        "timeframe"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient": {
+      "<Authenticated>b__36_0": [
+        "sdkToken"
+      ],
+      "<>c__DisplayClass30_0.<Unsubscribe>b__0": [
+        "id"
+      ],
+      "<>c__DisplayClass31_0.<Unsubscribe>b__0": [
+        "ids"
+      ],
+      "<>c__DisplayClass32_0.<Unsubscribe>b__0": [
+        "id",
+        "ids"
+      ],
+      "<>c__DisplayClass33_0.<Ping>b__0": [
+        "state"
+      ],
+      "<>c__DisplayClass37_0`1.<SubscribeCore>b__0": [
+        "channel",
+        "symbols"
+      ],
+      "<>c__DisplayClass38_0`1.<SubscribeCore>b__0": [
+        "channel",
+        "symbol"
+      ],
+      "<>c__DisplayClass39_0`1.<SubscribeCore>b__0": [
+        "channel",
+        "intradayOddLot",
+        "symbol",
+        "symbols",
+        "afterHours"
+      ],
+      "<Authenticated>d__36.MoveNext": [
+        "auth",
+        "Authenticated timeout, disconnected!",
+        "Authenticated exceeded ",
+        " seconds client timeout disconnected!"
+      ],
+      "<BuildMessageAndSend>d__40.MoveNext": [
+        "event",
+        "data"
+      ],
+      "<Connect>d__28.MoveNext": [
+        "Connected"
+      ],
+      "<Disconnect>d__29.MoveNext": [
+        ""
+      ],
+      "<Ping>d__33.MoveNext": [
+        "ping"
+      ],
+      "<PingPongRoutineAsync>d__34.MoveNext": [
+        "health-check-timeout",
+        "ping"
+      ],
+      "<Receive>d__42.MoveNext": [
+        "{\"event\":\"error\"",
+        "\"code\":1000",
+        "Authenticate Failed!",
+        "Authenticate Failed, client disconnected",
+        "{\"event\":\"authenticated\"",
+        "Received close message",
+        "Server Disconnected"
+      ],
+      "<SubscribeCore>d__37`1.MoveNext": [
+        "subscribe"
+      ],
+      "<SubscribeCore>d__38`1.MoveNext": [
+        "subscribe"
+      ],
+      "<SubscribeCore>d__39`1.MoveNext": [
+        "subscribe"
+      ],
+      "<Unsubscribe>d__30.MoveNext": [
+        "unsubscribe"
+      ],
+      "<Unsubscribe>d__31.MoveNext": [
+        "unsubscribe"
+      ],
+      "<Unsubscribe>d__32.MoveNext": [
+        "unsubscribe"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<>c__DisplayClass30_0": {
+      "<Unsubscribe>b__0": [
+        "id"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<>c__DisplayClass31_0": {
+      "<Unsubscribe>b__0": [
+        "ids"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<>c__DisplayClass32_0": {
+      "<Unsubscribe>b__0": [
+        "id",
+        "ids"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<>c__DisplayClass33_0": {
+      "<Ping>b__0": [
+        "state"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<>c__DisplayClass37_0`1": {
+      "<SubscribeCore>b__0": [
+        "channel",
+        "symbols"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<>c__DisplayClass38_0`1": {
+      "<SubscribeCore>b__0": [
+        "channel",
+        "symbol"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<>c__DisplayClass39_0`1": {
+      "<SubscribeCore>b__0": [
+        "channel",
+        "intradayOddLot",
+        "symbol",
+        "symbols",
+        "afterHours"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<Authenticated>d__36": {
+      "MoveNext": [
+        "auth",
+        "Authenticated timeout, disconnected!",
+        "Authenticated exceeded ",
+        " seconds client timeout disconnected!"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<BuildMessageAndSend>d__40": {
+      "MoveNext": [
+        "event",
+        "data"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<Connect>d__28": {
+      "MoveNext": [
+        "Connected"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<Disconnect>d__29": {
+      "MoveNext": [
+        ""
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<Ping>d__33": {
+      "MoveNext": [
+        "ping"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<PingPongRoutineAsync>d__34": {
+      "MoveNext": [
+        "health-check-timeout",
+        "ping"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<Receive>d__42": {
+      "MoveNext": [
+        "{\"event\":\"error\"",
+        "\"code\":1000",
+        "Authenticate Failed!",
+        "Authenticate Failed, client disconnected",
+        "{\"event\":\"authenticated\"",
+        "Received close message",
+        "Server Disconnected"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<SubscribeCore>d__37`1": {
+      "MoveNext": [
+        "subscribe"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<SubscribeCore>d__38`1": {
+      "MoveNext": [
+        "subscribe"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<SubscribeCore>d__39`1": {
+      "MoveNext": [
+        "subscribe"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<Unsubscribe>d__30": {
+      "MoveNext": [
+        "unsubscribe"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<Unsubscribe>d__31": {
+      "MoveNext": [
+        "unsubscribe"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClient+<Unsubscribe>d__32": {
+      "MoveNext": [
+        "unsubscribe"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClientFactory": {
+      "get_Stock": [
+        "Stock client not initial"
+      ],
+      "get_FutureOption": [
+        "FutOpt client not initial"
+      ],
+      "Create": [
+        "token is required"
+      ],
+      "BuildStreamingUrl": [
+        "/",
+        "/streaming"
+      ],
+      "<>c__DisplayClass8_0.<.ctor>b__0": [
+        "stock"
+      ],
+      "<>c__DisplayClass8_0.<.ctor>b__1": [
+        "futopt"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketClientFactory+<>c__DisplayClass8_0": {
+      "<.ctor>b__0": [
+        "stock"
+      ],
+      "<.ctor>b__1": [
+        "futopt"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketFutOptClient": {
+      "SpeedModeGuard": [
+        "Not allow to subscribe aggregates and candles in speed mode"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.FugleWebsocketStockClient": {
+      "SpeedModeGuard": [
+        "Not allow to subscribe aggregates and candles in speed mode"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.WebsocketBaseUrl": {
+      "ValidateBaseUrl": [
+        "wss://",
+        "baseUrl must be a wss:// URL, got: '",
+        "'",
+        "baseUrl must not contain a version segment (got: '",
+        "'); pass the host and path prefix only — the version segment is appended by the SDK. The version comes from the versions option, e.g. new WebsocketVersionOptions { FutOpt = \"v1.1\" }."
+      ],
+      "WithVersion": [
+        "baseUrl must not include a version segment (found '",
+        "'). Pass the host and path prefix only: '",
+        "'. The version comes from the versions option, e.g. new WebsocketVersionOptions { FutOpt = \"v1.1\" }.",
+        "/"
+      ]
+    },
+    "FugleMarketData.WebsocketClient.WebsocketVersion": {
+      "ResolveVersion": [
+        " streaming does not support ",
+        " (supported: ",
+        ", ",
+        ")."
+      ]
+    },
+    "FugleMarketData.WebsocketClient.WebsocketVersionOptions": {
+      "ToString": [
+        "WebsocketVersionOptions",
+        " { "
+      ],
+      "PrintMembers": [
+        "Stock = ",
+        ", FutOpt = "
+      ]
+    }
+  },
+  "enumVariantQueryCases": [
+    {
+      "case": "HistoryCandlesRequest.Fields = FieldsType.Open (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Fields",
+        "variant": "FieldsType.Open (1)",
+        "toQueryString": "?fields=open"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.Fields = FieldsType.High (2)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Fields",
+        "variant": "FieldsType.High (2)",
+        "toQueryString": "?fields=high"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.Fields = FieldsType.Low (4)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Fields",
+        "variant": "FieldsType.Low (4)",
+        "toQueryString": "?fields=low"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.Fields = FieldsType.Close (8)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Fields",
+        "variant": "FieldsType.Close (8)",
+        "toQueryString": "?fields=close"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.Fields = FieldsType.Volume (16)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Fields",
+        "variant": "FieldsType.Volume (16)",
+        "toQueryString": "?fields=volume"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.Fields = FieldsType.Turnover (32)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Fields",
+        "variant": "FieldsType.Turnover (32)",
+        "toQueryString": "?fields=turnover"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.Fields = FieldsType.Change (64)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Fields",
+        "variant": "FieldsType.Change (64)",
+        "toQueryString": "?fields=change"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.Fields = FieldsType.Average (128)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Fields",
+        "variant": "FieldsType.Average (128)",
+        "toQueryString": "?fields=average"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.Fields = FieldsType.All (255)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Fields",
+        "variant": "FieldsType.All (255)",
+        "toQueryString": "?fields=open,high,low,close,volume,turnover,change,average"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.Fields = FieldsType.High, Low (6)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Fields",
+        "variant": "FieldsType.High, Low (6)",
+        "toQueryString": "?fields=high,low"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.Fields = FieldsType.Open, Close, Volume (25)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Fields",
+        "variant": "FieldsType.Open, Close, Volume (25)",
+        "toQueryString": "?fields=open,close,volume"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.TimeFrame = HistoryTimeFrame.OneMin (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.OneMin (1)",
+        "toQueryString": "?timeframe=1"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.TimeFrame = HistoryTimeFrame.ThreeMin (3)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.ThreeMin (3)",
+        "toQueryString": "?timeframe=3"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.TimeFrame = HistoryTimeFrame.FiveMin (5)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.FiveMin (5)",
+        "toQueryString": "?timeframe=5"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.TimeFrame = HistoryTimeFrame.TenMin (10)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.TenMin (10)",
+        "toQueryString": "?timeframe=10"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.TimeFrame = HistoryTimeFrame.FifteenMin (15)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.FifteenMin (15)",
+        "toQueryString": "?timeframe=15"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.TimeFrame = HistoryTimeFrame.ThirtyMin (30)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.ThirtyMin (30)",
+        "toQueryString": "?timeframe=30"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.TimeFrame = HistoryTimeFrame.SixtyMin (60)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.SixtyMin (60)",
+        "toQueryString": "?timeframe=60"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.TimeFrame = HistoryTimeFrame.Month (-3)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.Month (-3)",
+        "toQueryString": "?timeframe=M"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.TimeFrame = HistoryTimeFrame.Week (-2)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.Week (-2)",
+        "toQueryString": "?timeframe=W"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.TimeFrame = HistoryTimeFrame.Day (-1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.Day (-1)",
+        "toQueryString": "?timeframe=D"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.Sort = SortType.Asc (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Sort",
+        "variant": "SortType.Asc (0)",
+        "toQueryString": "?sort=asc"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.Sort = SortType.Desc (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Sort",
+        "variant": "SortType.Desc (1)",
+        "toQueryString": "?sort=desc"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.Adjusted = True",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Adjusted",
+        "variant": "True",
+        "toQueryString": "?adjusted=true"
+      }
+    },
+    {
+      "case": "HistoryCandlesRequest.Adjusted = False",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest",
+        "property": "Adjusted",
+        "variant": "False",
+        "toQueryString": "?adjusted=false"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.Fields = HistoricalFieldsType.Open (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "Fields",
+        "variant": "HistoricalFieldsType.Open (1)",
+        "toQueryString": "?fields=open"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.Fields = HistoricalFieldsType.High (2)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "Fields",
+        "variant": "HistoricalFieldsType.High (2)",
+        "toQueryString": "?fields=high"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.Fields = HistoricalFieldsType.Low (4)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "Fields",
+        "variant": "HistoricalFieldsType.Low (4)",
+        "toQueryString": "?fields=low"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.Fields = HistoricalFieldsType.Close (8)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "Fields",
+        "variant": "HistoricalFieldsType.Close (8)",
+        "toQueryString": "?fields=close"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.Fields = HistoricalFieldsType.Volume (16)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "Fields",
+        "variant": "HistoricalFieldsType.Volume (16)",
+        "toQueryString": "?fields=volume"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.Fields = HistoricalFieldsType.Average (32)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "Fields",
+        "variant": "HistoricalFieldsType.Average (32)",
+        "toQueryString": "?fields=average"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.Fields = HistoricalFieldsType.Transaction (64)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "Fields",
+        "variant": "HistoricalFieldsType.Transaction (64)",
+        "toQueryString": "?fields=transaction"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.Fields = HistoricalFieldsType.Change (128)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "Fields",
+        "variant": "HistoricalFieldsType.Change (128)",
+        "toQueryString": "?fields=change"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.Fields = HistoricalFieldsType.All (255)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "Fields",
+        "variant": "HistoricalFieldsType.All (255)",
+        "toQueryString": "?fields=open,high,low,close,volume,average,transaction,change"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.Fields = HistoricalFieldsType.High, Low (6)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "Fields",
+        "variant": "HistoricalFieldsType.High, Low (6)",
+        "toQueryString": "?fields=high,low"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.Fields = HistoricalFieldsType.Open, Close, Volume (25)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "Fields",
+        "variant": "HistoricalFieldsType.Open, Close, Volume (25)",
+        "toQueryString": "?fields=open,close,volume"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.TimeFrame = HistoricalTimeFrame.Day (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoricalTimeFrame.Day (0)",
+        "toQueryString": "?timeframe=D"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.TimeFrame = HistoricalTimeFrame.Week (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoricalTimeFrame.Week (1)",
+        "toQueryString": "?timeframe=W"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.TimeFrame = HistoricalTimeFrame.Month (2)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoricalTimeFrame.Month (2)",
+        "toQueryString": "?timeframe=M"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.TimeFrame = HistoricalTimeFrame.OneMin (3)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoricalTimeFrame.OneMin (3)",
+        "toQueryString": "?timeframe=1"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.TimeFrame = HistoricalTimeFrame.FiveMin (4)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoricalTimeFrame.FiveMin (4)",
+        "toQueryString": "?timeframe=5"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.TimeFrame = HistoricalTimeFrame.TenMin (5)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoricalTimeFrame.TenMin (5)",
+        "toQueryString": "?timeframe=10"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.TimeFrame = HistoricalTimeFrame.FifteenMin (6)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoricalTimeFrame.FifteenMin (6)",
+        "toQueryString": "?timeframe=15"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.TimeFrame = HistoricalTimeFrame.ThirtyMin (7)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoricalTimeFrame.ThirtyMin (7)",
+        "toQueryString": "?timeframe=30"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.TimeFrame = HistoricalTimeFrame.SixtyMin (8)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "HistoricalTimeFrame.SixtyMin (8)",
+        "toQueryString": "?timeframe=60"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.Sort = HistoricalSortType.Asc (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "Sort",
+        "variant": "HistoricalSortType.Asc (0)",
+        "toQueryString": "?sort=asc"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.Sort = HistoricalSortType.Desc (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "Sort",
+        "variant": "HistoricalSortType.Desc (1)",
+        "toQueryString": "?sort=desc"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.Session = TradeSession.AfterHours (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "Session",
+        "variant": "TradeSession.AfterHours (0)",
+        "toQueryString": "?session=afterhours"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.CallPut = FutOptCallPut.Call (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "CallPut",
+        "variant": "FutOptCallPut.Call (0)",
+        "toQueryString": "?callPut=CALL"
+      }
+    },
+    {
+      "case": "HistoricalCandlesRequest.CallPut = FutOptCallPut.Put (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest",
+        "property": "CallPut",
+        "variant": "FutOptCallPut.Put (1)",
+        "toQueryString": "?callPut=PUT"
+      }
+    },
+    {
+      "case": "IntradayCandlesRequest.TimeFrame = IntradayTimeFrame.OneMin (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "IntradayTimeFrame.OneMin (1)",
+        "toQueryString": "?timeframe=1"
+      }
+    },
+    {
+      "case": "IntradayCandlesRequest.TimeFrame = IntradayTimeFrame.FiveMin (5)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "IntradayTimeFrame.FiveMin (5)",
+        "toQueryString": "?timeframe=5"
+      }
+    },
+    {
+      "case": "IntradayCandlesRequest.TimeFrame = IntradayTimeFrame.TenMin (10)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "IntradayTimeFrame.TenMin (10)",
+        "toQueryString": "?timeframe=10"
+      }
+    },
+    {
+      "case": "IntradayCandlesRequest.TimeFrame = IntradayTimeFrame.FifteenMin (15)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "IntradayTimeFrame.FifteenMin (15)",
+        "toQueryString": "?timeframe=15"
+      }
+    },
+    {
+      "case": "IntradayCandlesRequest.TimeFrame = IntradayTimeFrame.ThirtyMin (30)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "IntradayTimeFrame.ThirtyMin (30)",
+        "toQueryString": "?timeframe=30"
+      }
+    },
+    {
+      "case": "IntradayCandlesRequest.TimeFrame = IntradayTimeFrame.SixtyMin (60)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest",
+        "property": "TimeFrame",
+        "variant": "IntradayTimeFrame.SixtyMin (60)",
+        "toQueryString": "?timeframe=60"
+      }
+    },
+    {
+      "case": "IntradayCandlesRequest.Type = TickerType.OddLot (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest",
+        "property": "Type",
+        "variant": "TickerType.OddLot (0)",
+        "toQueryString": "?type=oddlot"
+      }
+    },
+    {
+      "case": "QuoteRequest.Type = TickerType.OddLot (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.QuoteRequest",
+        "property": "Type",
+        "variant": "TickerType.OddLot (0)",
+        "toQueryString": "?type=oddlot"
+      }
+    },
+    {
+      "case": "TickersRequest.Exchange = ExchangeType.TWSE (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.TickersRequest",
+        "property": "Exchange",
+        "variant": "ExchangeType.TWSE (0)",
+        "toQueryString": "?exchange=TWSE"
+      }
+    },
+    {
+      "case": "TickersRequest.Exchange = ExchangeType.TPEx (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.TickersRequest",
+        "property": "Exchange",
+        "variant": "ExchangeType.TPEx (1)",
+        "toQueryString": "?exchange=TPEx"
+      }
+    },
+    {
+      "case": "TickersRequest.Market = MarketType.TSE (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.TickersRequest",
+        "property": "Market",
+        "variant": "MarketType.TSE (0)",
+        "toQueryString": "?market=TSE"
+      }
+    },
+    {
+      "case": "TickersRequest.Market = MarketType.OTC (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.TickersRequest",
+        "property": "Market",
+        "variant": "MarketType.OTC (1)",
+        "toQueryString": "?market=OTC"
+      }
+    },
+    {
+      "case": "TickersRequest.Market = MarketType.ESB (2)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.TickersRequest",
+        "property": "Market",
+        "variant": "MarketType.ESB (2)",
+        "toQueryString": "?market=ESB"
+      }
+    },
+    {
+      "case": "TickersRequest.Market = MarketType.TIB (3)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.TickersRequest",
+        "property": "Market",
+        "variant": "MarketType.TIB (3)",
+        "toQueryString": "?market=TIB"
+      }
+    },
+    {
+      "case": "TickersRequest.Market = MarketType.PSB (4)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Intraday.TickersRequest",
+        "property": "Market",
+        "variant": "MarketType.PSB (4)",
+        "toQueryString": "?market=PSB"
+      }
+    },
+    {
+      "case": "CandlesRequest.TimeFrame = CandlesTimeFrame.OneMin (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest",
+        "property": "TimeFrame",
+        "variant": "CandlesTimeFrame.OneMin (1)",
+        "toQueryString": "?timeframe=1"
+      }
+    },
+    {
+      "case": "CandlesRequest.TimeFrame = CandlesTimeFrame.FiveMin (5)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest",
+        "property": "TimeFrame",
+        "variant": "CandlesTimeFrame.FiveMin (5)",
+        "toQueryString": "?timeframe=5"
+      }
+    },
+    {
+      "case": "CandlesRequest.TimeFrame = CandlesTimeFrame.TenMin (10)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest",
+        "property": "TimeFrame",
+        "variant": "CandlesTimeFrame.TenMin (10)",
+        "toQueryString": "?timeframe=10"
+      }
+    },
+    {
+      "case": "CandlesRequest.TimeFrame = CandlesTimeFrame.FifteenMin (15)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest",
+        "property": "TimeFrame",
+        "variant": "CandlesTimeFrame.FifteenMin (15)",
+        "toQueryString": "?timeframe=15"
+      }
+    },
+    {
+      "case": "CandlesRequest.TimeFrame = CandlesTimeFrame.ThirtyMin (30)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest",
+        "property": "TimeFrame",
+        "variant": "CandlesTimeFrame.ThirtyMin (30)",
+        "toQueryString": "?timeframe=30"
+      }
+    },
+    {
+      "case": "CandlesRequest.TimeFrame = CandlesTimeFrame.SixtyMin (60)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest",
+        "property": "TimeFrame",
+        "variant": "CandlesTimeFrame.SixtyMin (60)",
+        "toQueryString": "?timeframe=60"
+      }
+    },
+    {
+      "case": "CandlesRequest.Session = TradeSession.AfterHours (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest",
+        "property": "Session",
+        "variant": "TradeSession.AfterHours (0)",
+        "toQueryString": "?session=afterhours"
+      }
+    },
+    {
+      "case": "ProductsRequest.Exchange = FutOptExchangeType.TaiFex (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+        "property": "Exchange",
+        "variant": "FutOptExchangeType.TaiFex (0)",
+        "toQueryString": "?exchange=TAIFEX"
+      }
+    },
+    {
+      "case": "ProductsRequest.Session = SessionType.Regular (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+        "property": "Session",
+        "variant": "SessionType.Regular (0)",
+        "toQueryString": "?session=REGULAR"
+      }
+    },
+    {
+      "case": "ProductsRequest.Session = SessionType.AfterHours (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+        "property": "Session",
+        "variant": "SessionType.AfterHours (1)",
+        "toQueryString": "?session=AFTERHOURS"
+      }
+    },
+    {
+      "case": "ProductsRequest.ContractType = ContractType.I (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+        "property": "ContractType",
+        "variant": "ContractType.I (0)",
+        "toQueryString": "?contractType=I"
+      }
+    },
+    {
+      "case": "ProductsRequest.ContractType = ContractType.R (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+        "property": "ContractType",
+        "variant": "ContractType.R (1)",
+        "toQueryString": "?contractType=R"
+      }
+    },
+    {
+      "case": "ProductsRequest.ContractType = ContractType.B (2)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+        "property": "ContractType",
+        "variant": "ContractType.B (2)",
+        "toQueryString": "?contractType=B"
+      }
+    },
+    {
+      "case": "ProductsRequest.ContractType = ContractType.C (3)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+        "property": "ContractType",
+        "variant": "ContractType.C (3)",
+        "toQueryString": "?contractType=C"
+      }
+    },
+    {
+      "case": "ProductsRequest.ContractType = ContractType.S (4)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+        "property": "ContractType",
+        "variant": "ContractType.S (4)",
+        "toQueryString": "?contractType=S"
+      }
+    },
+    {
+      "case": "ProductsRequest.ContractType = ContractType.E (5)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+        "property": "ContractType",
+        "variant": "ContractType.E (5)",
+        "toQueryString": "?contractType=E"
+      }
+    },
+    {
+      "case": "ProductsRequest.ProductStatus = ProductStatus.N (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+        "property": "ProductStatus",
+        "variant": "ProductStatus.N (0)",
+        "toQueryString": "?status=N"
+      }
+    },
+    {
+      "case": "ProductsRequest.ProductStatus = ProductStatus.P (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+        "property": "ProductStatus",
+        "variant": "ProductStatus.P (1)",
+        "toQueryString": "?status=P"
+      }
+    },
+    {
+      "case": "ProductsRequest.ProductStatus = ProductStatus.U (2)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest",
+        "property": "ProductStatus",
+        "variant": "ProductStatus.U (2)",
+        "toQueryString": "?status=U"
+      }
+    },
+    {
+      "case": "TickerVolumeRequest.Session = TradeSession.AfterHours (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest",
+        "property": "Session",
+        "variant": "TradeSession.AfterHours (0)",
+        "toQueryString": "?session=afterhours"
+      }
+    },
+    {
+      "case": "MoverRequest.Operation = OperationType.GreaterThan (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Snapshot.MoverRequest",
+        "property": "Operation",
+        "variant": "OperationType.GreaterThan (0)",
+        "toQueryString": "?gt=12.5"
+      }
+    },
+    {
+      "case": "MoverRequest.Operation = OperationType.GreaterThanOrEqual (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Snapshot.MoverRequest",
+        "property": "Operation",
+        "variant": "OperationType.GreaterThanOrEqual (1)",
+        "toQueryString": "?gte=12.5"
+      }
+    },
+    {
+      "case": "MoverRequest.Operation = OperationType.LessThan (2)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Snapshot.MoverRequest",
+        "property": "Operation",
+        "variant": "OperationType.LessThan (2)",
+        "toQueryString": "?lt=12.5"
+      }
+    },
+    {
+      "case": "MoverRequest.Operation = OperationType.LessThanOrEqual (3)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Snapshot.MoverRequest",
+        "property": "Operation",
+        "variant": "OperationType.LessThanOrEqual (3)",
+        "toQueryString": "?lte=12.5"
+      }
+    },
+    {
+      "case": "MoverRequest.Operation = OperationType.Equal (4)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Snapshot.MoverRequest",
+        "property": "Operation",
+        "variant": "OperationType.Equal (4)",
+        "toQueryString": "?eq=12.5"
+      }
+    },
+    {
+      "case": "CorporateActionsRequest.Sort = SortType.Asc (0)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest",
+        "property": "Sort",
+        "variant": "SortType.Asc (0)",
+        "toQueryString": "?sort=asc"
+      }
+    },
+    {
+      "case": "CorporateActionsRequest.Sort = SortType.Desc (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest",
+        "property": "Sort",
+        "variant": "SortType.Desc (1)",
+        "toQueryString": "?sort=desc"
+      }
+    },
+    {
+      "case": "SmaRequest.TimeFrame = HistoryTimeFrame.OneMin (1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.OneMin (1)",
+        "toQueryString": "?timeframe=1&period=0"
+      }
+    },
+    {
+      "case": "SmaRequest.TimeFrame = HistoryTimeFrame.ThreeMin (3)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.ThreeMin (3)",
+        "toQueryString": "?timeframe=3&period=0"
+      }
+    },
+    {
+      "case": "SmaRequest.TimeFrame = HistoryTimeFrame.FiveMin (5)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.FiveMin (5)",
+        "toQueryString": "?timeframe=5&period=0"
+      }
+    },
+    {
+      "case": "SmaRequest.TimeFrame = HistoryTimeFrame.TenMin (10)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.TenMin (10)",
+        "toQueryString": "?timeframe=10&period=0"
+      }
+    },
+    {
+      "case": "SmaRequest.TimeFrame = HistoryTimeFrame.FifteenMin (15)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.FifteenMin (15)",
+        "toQueryString": "?timeframe=15&period=0"
+      }
+    },
+    {
+      "case": "SmaRequest.TimeFrame = HistoryTimeFrame.ThirtyMin (30)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.ThirtyMin (30)",
+        "toQueryString": "?timeframe=30&period=0"
+      }
+    },
+    {
+      "case": "SmaRequest.TimeFrame = HistoryTimeFrame.SixtyMin (60)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.SixtyMin (60)",
+        "toQueryString": "?timeframe=60&period=0"
+      }
+    },
+    {
+      "case": "SmaRequest.TimeFrame = HistoryTimeFrame.Month (-3)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.Month (-3)",
+        "toQueryString": "?timeframe=M&period=0"
+      }
+    },
+    {
+      "case": "SmaRequest.TimeFrame = HistoryTimeFrame.Week (-2)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.Week (-2)",
+        "toQueryString": "?timeframe=W&period=0"
+      }
+    },
+    {
+      "case": "SmaRequest.TimeFrame = HistoryTimeFrame.Day (-1)",
+      "ok": true,
+      "result": {
+        "requestType": "FugleMarketData.QueryModels.Stock.Technical.SmaRequest",
+        "property": "TimeFrame",
+        "variant": "HistoryTimeFrame.Day (-1)",
+        "toQueryString": "?timeframe=D&period=0"
+      }
+    },
+    {
+      "case": "Stock.Intraday.Tickers(TickersType.Equity) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/intraday/tickers?type=EQUITY",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Intraday.Tickers(TickersType.Index) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/intraday/tickers?type=INDEX",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Intraday.Tickers(TickersType.Warrant) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/intraday/tickers?type=WARRANT",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Intraday.Tickers(TickersType.OddLot) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/intraday/tickers?type=ODDLOT",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "FutOpt.Intraday.Products(FutOptType.Future) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/futopt/intraday/products?type=FUTURE",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "FutOpt.Intraday.Tickers(FutOptType.Future) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/futopt/intraday/tickers?type=FUTURE",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "FutOpt.Intraday.Products(FutOptType.Option) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/futopt/intraday/products?type=OPTION",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "FutOpt.Intraday.Tickers(FutOptType.Option) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/futopt/intraday/tickers?type=OPTION",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Snapshot.Quotes(MarketType.TSE) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/quotes/TSE",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Snapshot.Quotes(MarketType.OTC) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/quotes/OTC",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Snapshot.Quotes(MarketType.ESB) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/quotes/ESB",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Snapshot.Quotes(MarketType.TIB) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/quotes/TIB",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Snapshot.Quotes(MarketType.PSB) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/quotes/PSB",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Snapshot.Movers(TSE, DirectionType.Up, ChangeType.Percent, null) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/movers/TSE?direction=up&change=percent",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Snapshot.Movers(TSE, DirectionType.Up, ChangeType.Value, null) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/movers/TSE?direction=up&change=value",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Snapshot.Movers(TSE, DirectionType.Down, ChangeType.Percent, null) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/movers/TSE?direction=down&change=percent",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Snapshot.Movers(TSE, DirectionType.Down, ChangeType.Value, null) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/movers/TSE?direction=down&change=value",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Snapshot.Actives(TSE, TradeType.Volume) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/actives/TSE?trade=volume",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Snapshot.Actives(TSE, TradeType.Value) captured URI",
+      "ok": true,
+      "result": [
+        {
+          "httpMethod": "GET",
+          "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/actives/TSE?trade=value",
+          "headers": {
+            "X-SDK-TOKEN": "PARITY-TOKEN"
+          },
+          "body": null
+        }
+      ]
+    },
+    {
+      "case": "Stock.Snapshot.Actives() all-default arguments captured URI",
+      "ok": true,
+      "result": {
+        "defaultArguments": [
+          {
+            "name": "market",
+            "type": "FugleMarketData.QueryModels.MarketType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.MarketType",
+              "name": "TSE",
+              "value": 0
+            }
+          },
+          {
+            "name": "trade",
+            "type": "FugleMarketData.QueryModels.TradeType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.TradeType",
+              "name": "Volume",
+              "value": 0
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/actives/TSE?trade=volume",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "Stock.Snapshot.Movers() all-default arguments captured URI",
+      "ok": true,
+      "result": {
+        "defaultArguments": [
+          {
+            "name": "market",
+            "type": "FugleMarketData.QueryModels.MarketType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.MarketType",
+              "name": "TSE",
+              "value": 0
+            }
+          },
+          {
+            "name": "direction",
+            "type": "FugleMarketData.QueryModels.DirectionType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.DirectionType",
+              "name": "Up",
+              "value": 0
+            }
+          },
+          {
+            "name": "change",
+            "type": "FugleMarketData.QueryModels.ChangeType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.ChangeType",
+              "name": "Percent",
+              "value": 0
+            }
+          },
+          {
+            "name": "request",
+            "type": "FugleMarketData.QueryModels.Stock.Snapshot.MoverRequest",
+            "value": null
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/movers/TSE?direction=up&change=percent",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "Stock.Snapshot.Quotes() all-default arguments captured URI",
+      "ok": true,
+      "result": {
+        "defaultArguments": [
+          {
+            "name": "market",
+            "type": "FugleMarketData.QueryModels.MarketType",
+            "value": {
+              "$enum": "FugleMarketData.QueryModels.MarketType",
+              "name": "TSE",
+              "value": 0
+            }
+          }
+        ],
+        "capturedRequest": [
+          {
+            "httpMethod": "GET",
+            "absoluteUri": "https://api.fugle.tw/marketdata/v1.0/stock/snapshot/quotes/TSE",
+            "headers": {
+              "X-SDK-TOKEN": "PARITY-TOKEN"
+            },
+            "body": null
+          }
+        ]
+      }
+    }
+  ],
+  "fubonSdkIlProbe": {
+    "callbackType": {
+      "fullName": "FubonNeo.Sdk.Callback",
+      "kind": "interface",
+      "methods": [
+        "System.Void OnOrder(System.String err, FubonNeo.Sdk.OrderResult data)",
+        "System.Void OnOrderChanged(System.String err, FubonNeo.Sdk.OrderResult data)",
+        "System.Void OnFilled(System.String err, FubonNeo.Sdk.FilledData data)",
+        "System.Void OnFutoptOrder(System.String err, FubonNeo.Sdk.FutOptOrderResult data)",
+        "System.Void OnFutoptOrderChanged(System.String err, FubonNeo.Sdk.FutOptOrderResult data)",
+        "System.Void OnFutoptFilled(System.String err, FubonNeo.Sdk.FutOptFilledData data)",
+        "System.Void OnEvent(System.String code, System.String data)"
+      ]
+    },
+    "onEventFields": [
+      {
+        "name": "OnOrder",
+        "type": "System.Action<System.String, FubonNeo.Sdk.OrderResult>"
+      },
+      {
+        "name": "OnOrderChanged",
+        "type": "System.Action<System.String, FubonNeo.Sdk.OrderResult>"
+      },
+      {
+        "name": "OnFilled",
+        "type": "System.Action<System.String, FubonNeo.Sdk.FilledData>"
+      },
+      {
+        "name": "OnFutoptOrder",
+        "type": "System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>"
+      },
+      {
+        "name": "OnFutoptOrderChanged",
+        "type": "System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>"
+      },
+      {
+        "name": "OnFutoptFilled",
+        "type": "System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>"
+      },
+      {
+        "name": "OnEvent",
+        "type": "System.Action<System.String, System.String>"
+      }
+    ],
+    "nestedTypes": [
+      {
+        "fullName": "FubonNeo.Sdk.FubonSDK+<>c",
+        "kind": "sealed class",
+        "interfaces": [],
+        "methods": [
+          "System.Void <.ctor>b__12_0(System.String err, FubonNeo.Sdk.OrderResult orderResult)",
+          "System.Void <.ctor>b__12_1(System.String err, FubonNeo.Sdk.OrderResult orderResult)",
+          "System.Void <.ctor>b__12_2(System.String err, FubonNeo.Sdk.FilledData orderResult)",
+          "System.Void <.ctor>b__12_3(System.String err, FubonNeo.Sdk.FutOptOrderResult orderResult)",
+          "System.Void <.ctor>b__12_4(System.String err, FubonNeo.Sdk.FutOptOrderResult orderResult)",
+          "System.Void <.ctor>b__12_5(System.String err, FubonNeo.Sdk.FutOptFilledData orderResult)",
+          "System.Void <.ctor>b__12_6(System.String code, System.String msg)",
+          "System.Void <.ctor>b__13_0(System.String err, FubonNeo.Sdk.OrderResult orderResult)",
+          "System.Void <.ctor>b__13_1(System.String err, FubonNeo.Sdk.OrderResult orderResult)",
+          "System.Void <.ctor>b__13_2(System.String err, FubonNeo.Sdk.FilledData orderResult)",
+          "System.Void <.ctor>b__13_3(System.String err, FubonNeo.Sdk.FutOptOrderResult orderResult)",
+          "System.Void <.ctor>b__13_4(System.String err, FubonNeo.Sdk.FutOptOrderResult orderResult)",
+          "System.Void <.ctor>b__13_5(System.String err, FubonNeo.Sdk.FutOptFilledData orderResult)",
+          "System.Void <.ctor>b__13_6(System.String code, System.String msg)",
+          "System.Void <.ctor>b__14_0(System.String err, FubonNeo.Sdk.OrderResult orderResult)",
+          "System.Void <.ctor>b__14_1(System.String err, FubonNeo.Sdk.OrderResult orderResult)",
+          "System.Void <.ctor>b__14_2(System.String err, FubonNeo.Sdk.FilledData orderResult)",
+          "System.Void <.ctor>b__14_3(System.String err, FubonNeo.Sdk.FutOptOrderResult orderResult)",
+          "System.Void <.ctor>b__14_4(System.String err, FubonNeo.Sdk.FutOptOrderResult orderResult)",
+          "System.Void <.ctor>b__14_5(System.String err, FubonNeo.Sdk.FutOptFilledData orderResult)",
+          "System.Void <.ctor>b__14_6(System.String code, System.String msg)"
+        ],
+        "fields": [
+          "FubonNeo.Sdk.FubonSDK+<>c <>9",
+          "System.Action<System.String, FubonNeo.Sdk.OrderResult> <>9__12_0",
+          "System.Action<System.String, FubonNeo.Sdk.OrderResult> <>9__12_1",
+          "System.Action<System.String, FubonNeo.Sdk.FilledData> <>9__12_2",
+          "System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult> <>9__12_3",
+          "System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult> <>9__12_4",
+          "System.Action<System.String, FubonNeo.Sdk.FutOptFilledData> <>9__12_5",
+          "System.Action<System.String, System.String> <>9__12_6",
+          "System.Action<System.String, FubonNeo.Sdk.OrderResult> <>9__13_0",
+          "System.Action<System.String, FubonNeo.Sdk.OrderResult> <>9__13_1",
+          "System.Action<System.String, FubonNeo.Sdk.FilledData> <>9__13_2",
+          "System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult> <>9__13_3",
+          "System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult> <>9__13_4",
+          "System.Action<System.String, FubonNeo.Sdk.FutOptFilledData> <>9__13_5",
+          "System.Action<System.String, System.String> <>9__13_6",
+          "System.Action<System.String, FubonNeo.Sdk.OrderResult> <>9__14_0",
+          "System.Action<System.String, FubonNeo.Sdk.OrderResult> <>9__14_1",
+          "System.Action<System.String, FubonNeo.Sdk.FilledData> <>9__14_2",
+          "System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult> <>9__14_3",
+          "System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult> <>9__14_4",
+          "System.Action<System.String, FubonNeo.Sdk.FutOptFilledData> <>9__14_5",
+          "System.Action<System.String, System.String> <>9__14_6"
+        ]
+      }
+    ],
+    "sdkCallbackAdapter": {
+      "fullName": "FubonNeo.Sdk.SDKCallback",
+      "kind": "class",
+      "visibility": "internal",
+      "interfaces": [
+        "FubonNeo.Sdk.Callback"
+      ],
+      "constructors": [
+        "(FubonNeo.Sdk.FubonSDK sdk)"
+      ],
+      "fields": [
+        "FubonNeo.Sdk.FubonSDK _sdk"
+      ],
+      "methodIl": {
+        "OnOrder": [
+          "ldfld FubonNeo.Sdk.SDKCallback._sdk : FubonNeo.Sdk.FubonSDK",
+          "ldfld FubonNeo.Sdk.FubonSDK.OnOrder : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+          "callvirt System.Action<System.String, FubonNeo.Sdk.OrderResult>.Invoke(System.String, FubonNeo.Sdk.OrderResult)"
+        ],
+        "OnOrderChanged": [
+          "ldfld FubonNeo.Sdk.SDKCallback._sdk : FubonNeo.Sdk.FubonSDK",
+          "ldfld FubonNeo.Sdk.FubonSDK.OnOrderChanged : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+          "callvirt System.Action<System.String, FubonNeo.Sdk.OrderResult>.Invoke(System.String, FubonNeo.Sdk.OrderResult)"
+        ],
+        "OnFilled": [
+          "ldfld FubonNeo.Sdk.SDKCallback._sdk : FubonNeo.Sdk.FubonSDK",
+          "ldfld FubonNeo.Sdk.FubonSDK.OnFilled : System.Action<System.String, FubonNeo.Sdk.FilledData>",
+          "callvirt System.Action<System.String, FubonNeo.Sdk.FilledData>.Invoke(System.String, FubonNeo.Sdk.FilledData)"
+        ],
+        "OnEvent": [
+          "ldfld FubonNeo.Sdk.SDKCallback._sdk : FubonNeo.Sdk.FubonSDK",
+          "ldfld FubonNeo.Sdk.FubonSDK.OnEvent : System.Action<System.String, System.String>",
+          "callvirt System.Action<System.String, System.String>.Invoke(System.String, System.String)"
+        ],
+        "OnFutoptOrder": [
+          "ldfld FubonNeo.Sdk.SDKCallback._sdk : FubonNeo.Sdk.FubonSDK",
+          "ldfld FubonNeo.Sdk.FubonSDK.OnFutoptOrder : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+          "callvirt System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>.Invoke(System.String, FubonNeo.Sdk.FutOptOrderResult)"
+        ],
+        "OnFutoptOrderChanged": [
+          "ldfld FubonNeo.Sdk.SDKCallback._sdk : FubonNeo.Sdk.FubonSDK",
+          "ldfld FubonNeo.Sdk.FubonSDK.OnFutoptOrderChanged : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+          "callvirt System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>.Invoke(System.String, FubonNeo.Sdk.FutOptOrderResult)"
+        ],
+        "OnFutoptFilled": [
+          "ldfld FubonNeo.Sdk.SDKCallback._sdk : FubonNeo.Sdk.FubonSDK",
+          "ldfld FubonNeo.Sdk.FubonSDK.OnFutoptFilled : System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>",
+          "callvirt System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>.Invoke(System.String, FubonNeo.Sdk.FutOptFilledData)"
+        ]
+      }
+    },
+    "il": {
+      "ctor(System.String url)": [
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__12_0 : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.OrderResult>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__12_0 : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnOrder : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__12_1 : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.OrderResult>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__12_1 : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnOrderChanged : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__12_2 : System.Action<System.String, FubonNeo.Sdk.FilledData>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FilledData>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__12_2 : System.Action<System.String, FubonNeo.Sdk.FilledData>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFilled : System.Action<System.String, FubonNeo.Sdk.FilledData>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__12_3 : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__12_3 : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFutoptOrder : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__12_4 : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__12_4 : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFutoptOrderChanged : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__12_5 : System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__12_5 : System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFutoptFilled : System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__12_6 : System.Action<System.String, System.String>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, System.String>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__12_6 : System.Action<System.String, System.String>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnEvent : System.Action<System.String, System.String>",
+        "call FubonNeo.Sdk.FubonCore..ctor(System.Nullable<System.UInt64>, System.Nullable<System.Int64>, System.String)",
+        "call FubonNeo.Sdk.FubonCore.GetRef()",
+        "callvirt FubonNeo.Sdk.SdkRef.get_stock()",
+        "stfld FubonNeo.Sdk.FubonSDK._stock : FubonNeo.Sdk.StockFunctions",
+        "callvirt FubonNeo.Sdk.SdkRef.get_accounting()",
+        "stfld FubonNeo.Sdk.FubonSDK._accounting : FubonNeo.Sdk.Accounting",
+        "callvirt FubonNeo.Sdk.SdkRef.get_futopt()",
+        "stfld FubonNeo.Sdk.FubonSDK._futopt : FubonNeo.Sdk.FutOptFunctions",
+        "callvirt FubonNeo.Sdk.SdkRef.get_futoptAccounting()",
+        "stfld FubonNeo.Sdk.FubonSDK._futoptAccounting : FubonNeo.Sdk.FutOptAccounting",
+        "newobj FubonNeo.Sdk.SDKCallback..ctor(FubonNeo.Sdk.FubonSDK)",
+        "call FubonNeo.Sdk.FubonCore.InnerRegisterCallback(FubonNeo.Sdk.Callback)"
+      ],
+      "ctor(System.UInt64 pongInteval, System.Int64 missedCount, System.String url)": [
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__13_0 : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.OrderResult>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__13_0 : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnOrder : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__13_1 : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.OrderResult>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__13_1 : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnOrderChanged : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__13_2 : System.Action<System.String, FubonNeo.Sdk.FilledData>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FilledData>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__13_2 : System.Action<System.String, FubonNeo.Sdk.FilledData>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFilled : System.Action<System.String, FubonNeo.Sdk.FilledData>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__13_3 : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__13_3 : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFutoptOrder : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__13_4 : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__13_4 : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFutoptOrderChanged : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__13_5 : System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__13_5 : System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFutoptFilled : System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__13_6 : System.Action<System.String, System.String>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, System.String>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__13_6 : System.Action<System.String, System.String>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnEvent : System.Action<System.String, System.String>",
+        "newobj System.Nullable<System.UInt64>..ctor(System.UInt64)",
+        "newobj System.Nullable<System.Int64>..ctor(System.Int64)",
+        "call FubonNeo.Sdk.FubonCore..ctor(System.Nullable<System.UInt64>, System.Nullable<System.Int64>, System.String)",
+        "call FubonNeo.Sdk.FubonCore.GetRef()",
+        "callvirt FubonNeo.Sdk.SdkRef.get_stock()",
+        "stfld FubonNeo.Sdk.FubonSDK._stock : FubonNeo.Sdk.StockFunctions",
+        "callvirt FubonNeo.Sdk.SdkRef.get_accounting()",
+        "stfld FubonNeo.Sdk.FubonSDK._accounting : FubonNeo.Sdk.Accounting",
+        "callvirt FubonNeo.Sdk.SdkRef.get_futopt()",
+        "stfld FubonNeo.Sdk.FubonSDK._futopt : FubonNeo.Sdk.FutOptFunctions",
+        "callvirt FubonNeo.Sdk.SdkRef.get_futoptAccounting()",
+        "stfld FubonNeo.Sdk.FubonSDK._futoptAccounting : FubonNeo.Sdk.FutOptAccounting",
+        "newobj FubonNeo.Sdk.SDKCallback..ctor(FubonNeo.Sdk.FubonSDK)",
+        "call FubonNeo.Sdk.FubonCore.InnerRegisterCallback(FubonNeo.Sdk.Callback)"
+      ],
+      "ctor()": [
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__14_0 : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.OrderResult>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__14_0 : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnOrder : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__14_1 : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.OrderResult>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__14_1 : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnOrderChanged : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__14_2 : System.Action<System.String, FubonNeo.Sdk.FilledData>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FilledData>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__14_2 : System.Action<System.String, FubonNeo.Sdk.FilledData>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFilled : System.Action<System.String, FubonNeo.Sdk.FilledData>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__14_3 : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__14_3 : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFutoptOrder : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__14_4 : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__14_4 : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFutoptOrderChanged : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__14_5 : System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__14_5 : System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFutoptFilled : System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__14_6 : System.Action<System.String, System.String>",
+        "ldsfld FubonNeo.Sdk.FubonSDK+<>c.<>9 : FubonNeo.Sdk.FubonSDK+<>c",
+        "newobj System.Action<System.String, System.String>..ctor(System.Object, System.IntPtr)",
+        "stsfld FubonNeo.Sdk.FubonSDK+<>c.<>9__14_6 : System.Action<System.String, System.String>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnEvent : System.Action<System.String, System.String>",
+        "ldnull",
+        "call FubonNeo.Sdk.FubonCore..ctor(System.Nullable<System.UInt64>, System.Nullable<System.Int64>, System.String)",
+        "call FubonNeo.Sdk.FubonCore.GetRef()",
+        "callvirt FubonNeo.Sdk.SdkRef.get_stock()",
+        "stfld FubonNeo.Sdk.FubonSDK._stock : FubonNeo.Sdk.StockFunctions",
+        "callvirt FubonNeo.Sdk.SdkRef.get_accounting()",
+        "stfld FubonNeo.Sdk.FubonSDK._accounting : FubonNeo.Sdk.Accounting",
+        "callvirt FubonNeo.Sdk.SdkRef.get_futopt()",
+        "stfld FubonNeo.Sdk.FubonSDK._futopt : FubonNeo.Sdk.FutOptFunctions",
+        "callvirt FubonNeo.Sdk.SdkRef.get_futoptAccounting()",
+        "stfld FubonNeo.Sdk.FubonSDK._futoptAccounting : FubonNeo.Sdk.FutOptAccounting",
+        "newobj FubonNeo.Sdk.SDKCallback..ctor(FubonNeo.Sdk.FubonSDK)",
+        "call FubonNeo.Sdk.FubonCore.InnerRegisterCallback(FubonNeo.Sdk.Callback)"
+      ],
+      "RegisterCallback": [
+        "ldfld FubonNeo.Sdk.FubonSDK.OnOrder : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "newobj System.Action<System.String, FubonNeo.Sdk.OrderResult>..ctor(System.Object, System.IntPtr)",
+        "call System.Delegate.Combine(System.Delegate, System.Delegate)",
+        "castclass System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnOrder : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "ldfld FubonNeo.Sdk.FubonSDK.OnOrderChanged : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "newobj System.Action<System.String, FubonNeo.Sdk.OrderResult>..ctor(System.Object, System.IntPtr)",
+        "call System.Delegate.Combine(System.Delegate, System.Delegate)",
+        "castclass System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnOrderChanged : System.Action<System.String, FubonNeo.Sdk.OrderResult>",
+        "ldfld FubonNeo.Sdk.FubonSDK.OnFilled : System.Action<System.String, FubonNeo.Sdk.FilledData>",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FilledData>..ctor(System.Object, System.IntPtr)",
+        "call System.Delegate.Combine(System.Delegate, System.Delegate)",
+        "castclass System.Action<System.String, FubonNeo.Sdk.FilledData>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFilled : System.Action<System.String, FubonNeo.Sdk.FilledData>",
+        "ldfld FubonNeo.Sdk.FubonSDK.OnEvent : System.Action<System.String, System.String>",
+        "newobj System.Action<System.String, System.String>..ctor(System.Object, System.IntPtr)",
+        "call System.Delegate.Combine(System.Delegate, System.Delegate)",
+        "castclass System.Action<System.String, System.String>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnEvent : System.Action<System.String, System.String>",
+        "ldfld FubonNeo.Sdk.FubonSDK.OnFutoptOrder : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>..ctor(System.Object, System.IntPtr)",
+        "call System.Delegate.Combine(System.Delegate, System.Delegate)",
+        "castclass System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFutoptOrder : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "ldfld FubonNeo.Sdk.FubonSDK.OnFutoptOrderChanged : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>..ctor(System.Object, System.IntPtr)",
+        "call System.Delegate.Combine(System.Delegate, System.Delegate)",
+        "castclass System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFutoptOrderChanged : System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult>",
+        "ldfld FubonNeo.Sdk.FubonSDK.OnFutoptFilled : System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>",
+        "newobj System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>..ctor(System.Object, System.IntPtr)",
+        "call System.Delegate.Combine(System.Delegate, System.Delegate)",
+        "castclass System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>",
+        "stfld FubonNeo.Sdk.FubonSDK.OnFutoptFilled : System.Action<System.String, FubonNeo.Sdk.FutOptFilledData>"
+      ],
+      "InitRealtime": [
+        "call FugleMarketData.WebsocketClient.WebsocketBaseUrl.ValidateBaseUrl(System.String)",
+        "call FubonNeo.Sdk.FubonCore.ExchangeRealtimeToken()",
+        "ldc.i4.1 1",
+        "ldstr \"normal\"",
+        "ldstr \"speed\"",
+        "call FubonNeo.Sdk.FubonCore.RealtimeWsUrl(System.String)",
+        "newobj FubonNeo.Sdk.MarketData..ctor(System.String, FugleMarketData.WebsocketModels.Mode, FugleMarketData.WebsocketClient.WebsocketVersionOptions, System.String)",
+        "stfld FubonNeo.Sdk.FubonSDK.MarketData : FubonNeo.Sdk.MarketData"
+      ]
+    },
+    "note": "Default constructor NOT executed (it connects to the real host); pong/missed defaults are read from IL constants above. RegisterCallback/InitRealtime IL shows how On* Action fields and the Callback interface relate."
+  },
+  "unverified": [
+    "WebSocket subscribe/auth exact wire JSON against a real host: not captured (would require connecting with a token). websocketLoopbackCapture records the exact frames the client sends to a 127.0.0.1 mock server with a dummy token; server-side responses beyond the authenticated marker are unverified.",
+    "InitRealtime runtime behavior (token exchange + client construction with a real token): not called.",
+    "REST behavior against a real host (status handling, response parsing): endpoints return raw HttpResponseMessage; only request shape was captured locally."
+  ]
+}

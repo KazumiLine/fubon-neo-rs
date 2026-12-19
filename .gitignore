@@ -1,0 +1,6 @@
+/target
+**/bin/
+**/obj/
+/log/
+tools/csharp-parity/log/
+.DS_Store

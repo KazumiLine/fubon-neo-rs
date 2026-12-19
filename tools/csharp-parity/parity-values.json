@@ -1,0 +1,1542 @@
+{
+  "generatedBy": "tools/csharp-parity (dotnet run)",
+  "safety": "No login, no order placement, no credentials. FubonSDK (if constructed) connects only to an in-process 127.0.0.1 mock WebSocket server; only pure local functions are called on it.",
+  "notes": [
+    "Not called (would connect / need login): Login/DmaLogin/ApikeyLogin/ApikeyDmaLogin/Logout/RegisterCallback/InitRealtime/ExchangeRealtimeToken/RecoverEventData and every Stock/Accounting/FutOpt/FutOptAccounting method other than MakeModify*/ConvertSymbol.",
+    "ConvertSymbol and RealtimeWsUrl are treated as pure local computations (symbol string conversion / compiled-in default URL before any token exchange); they were called only on the local-mock, never-logged-in instance."
+  ],
+  "cases": [
+    {
+      "case": "FugleRealtime URLs",
+      "ok": true,
+      "result": {
+        "constructedVia": "new FugleRealtime()",
+        "FubonWsUrl": "wss://neoapi.fbs.com.tw/TASP/XCPXWS",
+        "RealtimeRestUrl": "https://api.fugle.tw/marketdata",
+        "RealtimeWsNormalUrl": "wss://fubon-api.fugle.tw/marketdata",
+        "RealtimeWsSpeedUrl": "wss://express.fugle.tw/marketdata"
+      }
+    },
+    {
+      "case": "FubonSDK construction against local mock ws://127.0.0.1:46407/TASP/XCPXWS (no login)",
+      "ok": true,
+      "result": {
+        "constructedVia": "new FubonSDK(30UL, 3L, \"ws://127.0.0.1:46407/TASP/XCPXWS\")",
+        "elapsedMs": 605,
+        "Stock": "FubonNeo.Sdk.StockFunctions",
+        "Accounting": "FubonNeo.Sdk.Accounting",
+        "FutOpt": "FubonNeo.Sdk.FutOptFunctions",
+        "FutOptAccounting": "FubonNeo.Sdk.FutOptAccounting",
+        "MarketDataBeforeInitRealtime": null,
+        "mockServerFrames": [
+          {
+            "handshakeRequest": "GET /TASP/XCPXWS HTTP/1.1\r\nHost: 127.0.0.1:46407\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: efYcGlNKZgNzYXJmiIh3TA==\r\n\r\n"
+          }
+        ],
+        "OnOrder": {
+          "delegateType": "System.Action`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[FubonNeo.Sdk.OrderResult, FubonNeo, Version=2.5.0.0, Culture=neutral, PublicKeyToken=null]]",
+          "targetType": "FubonNeo.Sdk.FubonSDK+<>c",
+          "method": "FubonNeo.Sdk.FubonSDK+<>c.<.ctor>b__13_0",
+          "invocationListLength": 1
+        },
+        "OnOrderChanged": {
+          "delegateType": "System.Action`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[FubonNeo.Sdk.OrderResult, FubonNeo, Version=2.5.0.0, Culture=neutral, PublicKeyToken=null]]",
+          "targetType": "FubonNeo.Sdk.FubonSDK+<>c",
+          "method": "FubonNeo.Sdk.FubonSDK+<>c.<.ctor>b__13_1",
+          "invocationListLength": 1
+        },
+        "OnFilled": {
+          "delegateType": "System.Action`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[FubonNeo.Sdk.FilledData, FubonNeo, Version=2.5.0.0, Culture=neutral, PublicKeyToken=null]]",
+          "targetType": "FubonNeo.Sdk.FubonSDK+<>c",
+          "method": "FubonNeo.Sdk.FubonSDK+<>c.<.ctor>b__13_2",
+          "invocationListLength": 1
+        },
+        "OnFutoptOrder": {
+          "delegateType": "System.Action`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[FubonNeo.Sdk.FutOptOrderResult, FubonNeo, Version=2.5.0.0, Culture=neutral, PublicKeyToken=null]]",
+          "targetType": "FubonNeo.Sdk.FubonSDK+<>c",
+          "method": "FubonNeo.Sdk.FubonSDK+<>c.<.ctor>b__13_3",
+          "invocationListLength": 1
+        },
+        "OnFutoptOrderChanged": {
+          "delegateType": "System.Action`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[FubonNeo.Sdk.FutOptOrderResult, FubonNeo, Version=2.5.0.0, Culture=neutral, PublicKeyToken=null]]",
+          "targetType": "FubonNeo.Sdk.FubonSDK+<>c",
+          "method": "FubonNeo.Sdk.FubonSDK+<>c.<.ctor>b__13_4",
+          "invocationListLength": 1
+        },
+        "OnFutoptFilled": {
+          "delegateType": "System.Action`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[FubonNeo.Sdk.FutOptFilledData, FubonNeo, Version=2.5.0.0, Culture=neutral, PublicKeyToken=null]]",
+          "targetType": "FubonNeo.Sdk.FubonSDK+<>c",
+          "method": "FubonNeo.Sdk.FubonSDK+<>c.<.ctor>b__13_5",
+          "invocationListLength": 1
+        },
+        "OnEvent": {
+          "delegateType": "System.Action`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "targetType": "FubonNeo.Sdk.FubonSDK+<>c",
+          "method": "FubonNeo.Sdk.FubonSDK+<>c.<.ctor>b__13_6",
+          "invocationListLength": 1
+        }
+      }
+    },
+    {
+      "case": "Stock.MakeModifyPriceObj(order, \"1010\", PriceType.Limit)",
+      "ok": true,
+      "result": {
+        "input": {
+          "order": {
+            "$type": "FubonNeo.Sdk.OrderResult",
+            "account": "1234567",
+            "afterPrice": "1005",
+            "afterPriceType": {
+              "$enum": "FubonNeo.Sdk.PriceType",
+              "name": "Limit",
+              "value": 0
+            },
+            "afterQty": 1000,
+            "assetType": 0,
+            "beforePrice": "999",
+            "beforeQty": 2000,
+            "branchNo": "6460",
+            "buySell": {
+              "$enum": "FubonNeo.Sdk.BsAction",
+              "name": "Buy",
+              "value": 0
+            },
+            "date": "2026-12-19",
+            "details": [
+              {
+                "$type": "FubonNeo.Sdk.OrderDetail",
+                "afterPrice": "1000",
+                "afterQty": 1000,
+                "beforePrice": "999",
+                "beforeQty": 2000,
+                "errMsg": null,
+                "filledMoney": "1000000",
+                "functionType": 1,
+                "modifiedTime": "09:31:00",
+                "status": 10
+              }
+            ],
+            "errorMessage": null,
+            "filledMoney": 1000000,
+            "filledQty": 1000,
+            "functionType": 1,
+            "isPreOrder": false,
+            "lastTime": "09:30:00",
+            "market": "TSE",
+            "marketType": {
+              "$enum": "FubonNeo.Sdk.MarketType",
+              "name": "Common",
+              "value": 0
+            },
+            "orderNo": "A0001",
+            "orderType": {
+              "$enum": "FubonNeo.Sdk.OrderType",
+              "name": "Stock",
+              "value": 0
+            },
+            "price": "1000",
+            "priceType": {
+              "$enum": "FubonNeo.Sdk.PriceType",
+              "name": "Limit",
+              "value": 0
+            },
+            "quantity": 2000,
+            "seqNo": "SEQ001",
+            "status": 10,
+            "stockNo": "2330",
+            "timeInForce": {
+              "$enum": "FubonNeo.Sdk.TimeInForce",
+              "name": "Rod",
+              "value": 0
+            },
+            "unit": 1,
+            "userDef": "parity"
+          },
+          "price": "1010",
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Limit",
+            "value": 0
+          }
+        },
+        "output": {
+          "$type": "FubonNeo.Sdk.ModifyPrice",
+          "asty": "1",
+          "date": "2026-12-19",
+          "marketType": {
+            "$enum": "FubonNeo.Sdk.MarketType",
+            "name": "Common",
+            "value": 0
+          },
+          "newPrice": "1010",
+          "newPriceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "orderNo": "A0001",
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "stockNo": "2330",
+          "txse": "SEQ001"
+        }
+      }
+    },
+    {
+      "case": "Stock.MakeModifyPriceObj(order, null, PriceType.Market)",
+      "ok": true,
+      "result": {
+        "input": {
+          "order": {
+            "$type": "FubonNeo.Sdk.OrderResult",
+            "account": "1234567",
+            "afterPrice": "1005",
+            "afterPriceType": {
+              "$enum": "FubonNeo.Sdk.PriceType",
+              "name": "Limit",
+              "value": 0
+            },
+            "afterQty": 1000,
+            "assetType": 0,
+            "beforePrice": "999",
+            "beforeQty": 2000,
+            "branchNo": "6460",
+            "buySell": {
+              "$enum": "FubonNeo.Sdk.BsAction",
+              "name": "Buy",
+              "value": 0
+            },
+            "date": "2026-12-19",
+            "details": [
+              {
+                "$type": "FubonNeo.Sdk.OrderDetail",
+                "afterPrice": "1000",
+                "afterQty": 1000,
+                "beforePrice": "999",
+                "beforeQty": 2000,
+                "errMsg": null,
+                "filledMoney": "1000000",
+                "functionType": 1,
+                "modifiedTime": "09:31:00",
+                "status": 10
+              }
+            ],
+            "errorMessage": null,
+            "filledMoney": 1000000,
+            "filledQty": 1000,
+            "functionType": 1,
+            "isPreOrder": false,
+            "lastTime": "09:30:00",
+            "market": "TSE",
+            "marketType": {
+              "$enum": "FubonNeo.Sdk.MarketType",
+              "name": "Common",
+              "value": 0
+            },
+            "orderNo": "A0001",
+            "orderType": {
+              "$enum": "FubonNeo.Sdk.OrderType",
+              "name": "Stock",
+              "value": 0
+            },
+            "price": "1000",
+            "priceType": {
+              "$enum": "FubonNeo.Sdk.PriceType",
+              "name": "Limit",
+              "value": 0
+            },
+            "quantity": 2000,
+            "seqNo": "SEQ001",
+            "status": 10,
+            "stockNo": "2330",
+            "timeInForce": {
+              "$enum": "FubonNeo.Sdk.TimeInForce",
+              "name": "Rod",
+              "value": 0
+            },
+            "unit": 1,
+            "userDef": "parity"
+          },
+          "price": null,
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Market",
+            "value": 1
+          }
+        },
+        "output": {
+          "$type": "FubonNeo.Sdk.ModifyPrice",
+          "asty": "1",
+          "date": "2026-12-19",
+          "marketType": {
+            "$enum": "FubonNeo.Sdk.MarketType",
+            "name": "Common",
+            "value": 0
+          },
+          "newPrice": null,
+          "newPriceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Market",
+            "value": 1
+          },
+          "orderNo": "A0001",
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "stockNo": "2330",
+          "txse": "SEQ001"
+        }
+      }
+    },
+    {
+      "case": "Stock.MakeModifyPriceObj(order, \"1010\", null)",
+      "ok": true,
+      "result": {
+        "input": {
+          "order": {
+            "$type": "FubonNeo.Sdk.OrderResult",
+            "account": "1234567",
+            "afterPrice": "1005",
+            "afterPriceType": {
+              "$enum": "FubonNeo.Sdk.PriceType",
+              "name": "Limit",
+              "value": 0
+            },
+            "afterQty": 1000,
+            "assetType": 0,
+            "beforePrice": "999",
+            "beforeQty": 2000,
+            "branchNo": "6460",
+            "buySell": {
+              "$enum": "FubonNeo.Sdk.BsAction",
+              "name": "Buy",
+              "value": 0
+            },
+            "date": "2026-12-19",
+            "details": [
+              {
+                "$type": "FubonNeo.Sdk.OrderDetail",
+                "afterPrice": "1000",
+                "afterQty": 1000,
+                "beforePrice": "999",
+                "beforeQty": 2000,
+                "errMsg": null,
+                "filledMoney": "1000000",
+                "functionType": 1,
+                "modifiedTime": "09:31:00",
+                "status": 10
+              }
+            ],
+            "errorMessage": null,
+            "filledMoney": 1000000,
+            "filledQty": 1000,
+            "functionType": 1,
+            "isPreOrder": false,
+            "lastTime": "09:30:00",
+            "market": "TSE",
+            "marketType": {
+              "$enum": "FubonNeo.Sdk.MarketType",
+              "name": "Common",
+              "value": 0
+            },
+            "orderNo": "A0001",
+            "orderType": {
+              "$enum": "FubonNeo.Sdk.OrderType",
+              "name": "Stock",
+              "value": 0
+            },
+            "price": "1000",
+            "priceType": {
+              "$enum": "FubonNeo.Sdk.PriceType",
+              "name": "Limit",
+              "value": 0
+            },
+            "quantity": 2000,
+            "seqNo": "SEQ001",
+            "status": 10,
+            "stockNo": "2330",
+            "timeInForce": {
+              "$enum": "FubonNeo.Sdk.TimeInForce",
+              "name": "Rod",
+              "value": 0
+            },
+            "unit": 1,
+            "userDef": "parity"
+          },
+          "price": "1010",
+          "priceType": null
+        },
+        "output": {
+          "$type": "FubonNeo.Sdk.ModifyPrice",
+          "asty": "1",
+          "date": "2026-12-19",
+          "marketType": {
+            "$enum": "FubonNeo.Sdk.MarketType",
+            "name": "Common",
+            "value": 0
+          },
+          "newPrice": "1010",
+          "newPriceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "orderNo": "A0001",
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "stockNo": "2330",
+          "txse": "SEQ001"
+        }
+      }
+    },
+    {
+      "case": "Stock.MakeModifyQuantityObj(order, 500)",
+      "ok": true,
+      "result": {
+        "input": {
+          "order": {
+            "$type": "FubonNeo.Sdk.OrderResult",
+            "account": "1234567",
+            "afterPrice": "1005",
+            "afterPriceType": {
+              "$enum": "FubonNeo.Sdk.PriceType",
+              "name": "Limit",
+              "value": 0
+            },
+            "afterQty": 1000,
+            "assetType": 0,
+            "beforePrice": "999",
+            "beforeQty": 2000,
+            "branchNo": "6460",
+            "buySell": {
+              "$enum": "FubonNeo.Sdk.BsAction",
+              "name": "Buy",
+              "value": 0
+            },
+            "date": "2026-12-19",
+            "details": [
+              {
+                "$type": "FubonNeo.Sdk.OrderDetail",
+                "afterPrice": "1000",
+                "afterQty": 1000,
+                "beforePrice": "999",
+                "beforeQty": 2000,
+                "errMsg": null,
+                "filledMoney": "1000000",
+                "functionType": 1,
+                "modifiedTime": "09:31:00",
+                "status": 10
+              }
+            ],
+            "errorMessage": null,
+            "filledMoney": 1000000,
+            "filledQty": 1000,
+            "functionType": 1,
+            "isPreOrder": false,
+            "lastTime": "09:30:00",
+            "market": "TSE",
+            "marketType": {
+              "$enum": "FubonNeo.Sdk.MarketType",
+              "name": "Common",
+              "value": 0
+            },
+            "orderNo": "A0001",
+            "orderType": {
+              "$enum": "FubonNeo.Sdk.OrderType",
+              "name": "Stock",
+              "value": 0
+            },
+            "price": "1000",
+            "priceType": {
+              "$enum": "FubonNeo.Sdk.PriceType",
+              "name": "Limit",
+              "value": 0
+            },
+            "quantity": 2000,
+            "seqNo": "SEQ001",
+            "status": 10,
+            "stockNo": "2330",
+            "timeInForce": {
+              "$enum": "FubonNeo.Sdk.TimeInForce",
+              "name": "Rod",
+              "value": 0
+            },
+            "unit": 1,
+            "userDef": "parity"
+          },
+          "quantity": 500
+        },
+        "output": {
+          "$type": "FubonNeo.Sdk.ModifyQuantity",
+          "asty": "1",
+          "date": "2026-12-19",
+          "marketType": {
+            "$enum": "FubonNeo.Sdk.MarketType",
+            "name": "Common",
+            "value": 0
+          },
+          "newQuantity": 500,
+          "orderNo": "A0001",
+          "stockNo": "2330",
+          "txse": "SEQ001"
+        }
+      }
+    },
+    {
+      "case": "FutOpt.MakeModifyPriceObj(order, \"101.5\", FutOptPriceType.Limit)",
+      "ok": true,
+      "result": {
+        "input": {
+          "order": {
+            "$type": "FubonNeo.Sdk.FutOptOrderResult",
+            "account": "7654321",
+            "afterLot": 2,
+            "afterPrice": "101",
+            "afterPriceType": {
+              "$enum": "FubonNeo.Sdk.FutOptPriceType",
+              "name": "Limit",
+              "value": 0
+            },
+            "assetType": 0,
+            "beforeLot": 3,
+            "beforePrice": "100",
+            "branchNo": "6460",
+            "buySell": {
+              "$enum": "FubonNeo.Sdk.BsAction",
+              "name": "Buy",
+              "value": 0
+            },
+            "buySellLeg2": null,
+            "callPut": {
+              "$enum": "FubonNeo.Sdk.CallPut",
+              "name": "Call",
+              "value": 0
+            },
+            "callPutLeg2": null,
+            "currency": "TWD",
+            "date": "2026-12-19",
+            "details": [
+              {
+                "$type": "FubonNeo.Sdk.FutOptOrderDetail",
+                "afterLot": 2,
+                "afterPrice": "100.5",
+                "beforeLot": 3,
+                "beforePrice": "100",
+                "errMsg": null,
+                "errorMessage": null,
+                "filledMoney": "201000",
+                "functionType": 1,
+                "modifiedTime": "09:31:00",
+                "status": 10
+              }
+            ],
+            "errorMessage": null,
+            "expiryDate": "202612",
+            "expiryDateLeg2": null,
+            "filledLot": 1,
+            "filledMoney": "100500",
+            "functionType": 1,
+            "isPreOrder": false,
+            "lastTime": "09:30:00",
+            "lot": 3,
+            "market": "TAIFEX",
+            "marketType": {
+              "$enum": "FubonNeo.Sdk.FutOptMarketType",
+              "name": "Future",
+              "value": 0
+            },
+            "orderNo": "F0001",
+            "orderType": {
+              "$enum": "FubonNeo.Sdk.FutOptOrderType",
+              "name": "New",
+              "value": 0
+            },
+            "price": "100.5",
+            "priceType": {
+              "$enum": "FubonNeo.Sdk.FutOptPriceType",
+              "name": "Limit",
+              "value": 0
+            },
+            "seqNo": "FSEQ01",
+            "status": 10,
+            "strikePrice": "23000",
+            "strikePriceLeg2": null,
+            "symbol": "TXF202612",
+            "symbolLeg2": null,
+            "timeInForce": {
+              "$enum": "FubonNeo.Sdk.TimeInForce",
+              "name": "Rod",
+              "value": 0
+            },
+            "unit": 1,
+            "userDef": "parity-fo"
+          },
+          "price": "101.5",
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.FutOptPriceType",
+            "name": "Limit",
+            "value": 0
+          }
+        },
+        "output": {
+          "$type": "FubonNeo.Sdk.FutOptModifyPrice",
+          "asty": "1",
+          "date": "2026-12-19",
+          "marketType": {
+            "$enum": "FubonNeo.Sdk.FutOptMarketType",
+            "name": "Future",
+            "value": 0
+          },
+          "newPrice": "101.5",
+          "newPriceType": {
+            "$enum": "FubonNeo.Sdk.FutOptPriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "orderNo": "F0001",
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.FutOptPriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "stockNo": "TXF202612",
+          "txse": "FSEQ01"
+        }
+      }
+    },
+    {
+      "case": "FutOpt.MakeModifyPriceObj(order, null, FutOptPriceType.Market)",
+      "ok": true,
+      "result": {
+        "input": {
+          "order": {
+            "$type": "FubonNeo.Sdk.FutOptOrderResult",
+            "account": "7654321",
+            "afterLot": 2,
+            "afterPrice": "101",
+            "afterPriceType": {
+              "$enum": "FubonNeo.Sdk.FutOptPriceType",
+              "name": "Limit",
+              "value": 0
+            },
+            "assetType": 0,
+            "beforeLot": 3,
+            "beforePrice": "100",
+            "branchNo": "6460",
+            "buySell": {
+              "$enum": "FubonNeo.Sdk.BsAction",
+              "name": "Buy",
+              "value": 0
+            },
+            "buySellLeg2": null,
+            "callPut": {
+              "$enum": "FubonNeo.Sdk.CallPut",
+              "name": "Call",
+              "value": 0
+            },
+            "callPutLeg2": null,
+            "currency": "TWD",
+            "date": "2026-12-19",
+            "details": [
+              {
+                "$type": "FubonNeo.Sdk.FutOptOrderDetail",
+                "afterLot": 2,
+                "afterPrice": "100.5",
+                "beforeLot": 3,
+                "beforePrice": "100",
+                "errMsg": null,
+                "errorMessage": null,
+                "filledMoney": "201000",
+                "functionType": 1,
+                "modifiedTime": "09:31:00",
+                "status": 10
+              }
+            ],
+            "errorMessage": null,
+            "expiryDate": "202612",
+            "expiryDateLeg2": null,
+            "filledLot": 1,
+            "filledMoney": "100500",
+            "functionType": 1,
+            "isPreOrder": false,
+            "lastTime": "09:30:00",
+            "lot": 3,
+            "market": "TAIFEX",
+            "marketType": {
+              "$enum": "FubonNeo.Sdk.FutOptMarketType",
+              "name": "Future",
+              "value": 0
+            },
+            "orderNo": "F0001",
+            "orderType": {
+              "$enum": "FubonNeo.Sdk.FutOptOrderType",
+              "name": "New",
+              "value": 0
+            },
+            "price": "100.5",
+            "priceType": {
+              "$enum": "FubonNeo.Sdk.FutOptPriceType",
+              "name": "Limit",
+              "value": 0
+            },
+            "seqNo": "FSEQ01",
+            "status": 10,
+            "strikePrice": "23000",
+            "strikePriceLeg2": null,
+            "symbol": "TXF202612",
+            "symbolLeg2": null,
+            "timeInForce": {
+              "$enum": "FubonNeo.Sdk.TimeInForce",
+              "name": "Rod",
+              "value": 0
+            },
+            "unit": 1,
+            "userDef": "parity-fo"
+          },
+          "price": null,
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.FutOptPriceType",
+            "name": "Market",
+            "value": 1
+          }
+        },
+        "output": {
+          "$type": "FubonNeo.Sdk.FutOptModifyPrice",
+          "asty": "1",
+          "date": "2026-12-19",
+          "marketType": {
+            "$enum": "FubonNeo.Sdk.FutOptMarketType",
+            "name": "Future",
+            "value": 0
+          },
+          "newPrice": null,
+          "newPriceType": {
+            "$enum": "FubonNeo.Sdk.FutOptPriceType",
+            "name": "Market",
+            "value": 1
+          },
+          "orderNo": "F0001",
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.FutOptPriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "stockNo": "TXF202612",
+          "txse": "FSEQ01"
+        }
+      }
+    },
+    {
+      "case": "FutOpt.MakeModifyLotObj(order, 2)",
+      "ok": true,
+      "result": {
+        "input": {
+          "order": {
+            "$type": "FubonNeo.Sdk.FutOptOrderResult",
+            "account": "7654321",
+            "afterLot": 2,
+            "afterPrice": "101",
+            "afterPriceType": {
+              "$enum": "FubonNeo.Sdk.FutOptPriceType",
+              "name": "Limit",
+              "value": 0
+            },
+            "assetType": 0,
+            "beforeLot": 3,
+            "beforePrice": "100",
+            "branchNo": "6460",
+            "buySell": {
+              "$enum": "FubonNeo.Sdk.BsAction",
+              "name": "Buy",
+              "value": 0
+            },
+            "buySellLeg2": null,
+            "callPut": {
+              "$enum": "FubonNeo.Sdk.CallPut",
+              "name": "Call",
+              "value": 0
+            },
+            "callPutLeg2": null,
+            "currency": "TWD",
+            "date": "2026-12-19",
+            "details": [
+              {
+                "$type": "FubonNeo.Sdk.FutOptOrderDetail",
+                "afterLot": 2,
+                "afterPrice": "100.5",
+                "beforeLot": 3,
+                "beforePrice": "100",
+                "errMsg": null,
+                "errorMessage": null,
+                "filledMoney": "201000",
+                "functionType": 1,
+                "modifiedTime": "09:31:00",
+                "status": 10
+              }
+            ],
+            "errorMessage": null,
+            "expiryDate": "202612",
+            "expiryDateLeg2": null,
+            "filledLot": 1,
+            "filledMoney": "100500",
+            "functionType": 1,
+            "isPreOrder": false,
+            "lastTime": "09:30:00",
+            "lot": 3,
+            "market": "TAIFEX",
+            "marketType": {
+              "$enum": "FubonNeo.Sdk.FutOptMarketType",
+              "name": "Future",
+              "value": 0
+            },
+            "orderNo": "F0001",
+            "orderType": {
+              "$enum": "FubonNeo.Sdk.FutOptOrderType",
+              "name": "New",
+              "value": 0
+            },
+            "price": "100.5",
+            "priceType": {
+              "$enum": "FubonNeo.Sdk.FutOptPriceType",
+              "name": "Limit",
+              "value": 0
+            },
+            "seqNo": "FSEQ01",
+            "status": 10,
+            "strikePrice": "23000",
+            "strikePriceLeg2": null,
+            "symbol": "TXF202612",
+            "symbolLeg2": null,
+            "timeInForce": {
+              "$enum": "FubonNeo.Sdk.TimeInForce",
+              "name": "Rod",
+              "value": 0
+            },
+            "unit": 1,
+            "userDef": "parity-fo"
+          },
+          "lot": 2
+        },
+        "output": {
+          "$type": "FubonNeo.Sdk.FutOptModifyLot",
+          "asty": "1",
+          "date": "2026-12-19",
+          "marketType": {
+            "$enum": "FubonNeo.Sdk.FutOptMarketType",
+            "name": "Future",
+            "value": 0
+          },
+          "newQuantity": 2,
+          "orderNo": "F0001",
+          "symbol": "TXF202612",
+          "txse": "FSEQ01"
+        }
+      }
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"2330\", \"202612\", 1000, Call)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"2330\", \"202612\", 1000, Put)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"2330\", \"202612\", null, null)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"TXF\", \"202612\", 23000, Call)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"\", \"\", null, null)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: expiry_date format error, should be YYYYMM"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"2330\", \"bad\", -1, Call)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: expiry_date format error, should be YYYYMM"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"臺股期貨\", \"202612\", null, null)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"台指期\", \"202612\", null, null)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"小型臺指期貨\", \"202612\", null, null)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"臺指選擇權\", \"202612\", 23000, Call)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"臺指選擇權\", \"202612\", 23000, Put)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"TX\", \"202612\", null, null)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"MTX\", \"202612\", null, null)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"TXF202612\", \"202612\", null, null)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"TXFL6\", \"202612\", null, null)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"TXO23000L6\", \"202612\", 23000, Call)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"TXF202612W2\", \"202612\", null, null)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"FITX\", \"202612\", null, null)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FutOpt.ConvertSymbol(\"FIMTX\", \"202612\", null, null)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+OtherException: Symbol Name error"
+    },
+    {
+      "case": "FubonSDK.RealtimeWsUrl(\"speed\") (no login/token exchange done)",
+      "ok": true,
+      "result": {
+        "input": {
+          "mode": "speed"
+        },
+        "output": "wss://express.fugle.tw/marketdata"
+      }
+    },
+    {
+      "case": "FubonSDK.RealtimeWsUrl(\"normal\") (no login/token exchange done)",
+      "ok": true,
+      "result": {
+        "input": {
+          "mode": "normal"
+        },
+        "output": "wss://fubon-api.fugle.tw/marketdata"
+      }
+    },
+    {
+      "case": "FubonSDK.RealtimeWsUrl(\"Speed\") (no login/token exchange done)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+RealtimeException: Realtime Token error, invalid mode: \"Speed\", expected 'speed' or 'normal'"
+    },
+    {
+      "case": "FubonSDK.RealtimeWsUrl(\"Normal\") (no login/token exchange done)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+RealtimeException: Realtime Token error, invalid mode: \"Normal\", expected 'speed' or 'normal'"
+    },
+    {
+      "case": "FubonSDK.RealtimeWsUrl(\"\") (no login/token exchange done)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+RealtimeException: Realtime Token error, invalid mode: \"\", expected 'speed' or 'normal'"
+    },
+    {
+      "case": "FubonSDK.RealtimeWsUrl(\"bogus\") (no login/token exchange done)",
+      "ok": false,
+      "error": "FubonNeo.Sdk.FubonException+RealtimeException: Realtime Token error, invalid mode: \"bogus\", expected 'speed' or 'normal'"
+    },
+    {
+      "case": "golden bytes string via FfiConverterString.Write",
+      "ok": true,
+      "result": {
+        "converterType": "FubonNeo.Sdk.FfiConverterString",
+        "converterVisibility": "internal",
+        "valueType": "System.String",
+        "input": "hello-2330-富邦",
+        "allocationSize": 21,
+        "bytesHex": "0000001168656c6c6f2d323333302de5af8ce982a6",
+        "bytesLength": 21,
+        "readBack": "hello-2330-富邦",
+        "readBackError": null
+      }
+    },
+    {
+      "case": "golden bytes empty string via FfiConverterString.Write",
+      "ok": true,
+      "result": {
+        "converterType": "FubonNeo.Sdk.FfiConverterString",
+        "converterVisibility": "internal",
+        "valueType": "System.String",
+        "input": "",
+        "allocationSize": 4,
+        "bytesHex": "00000000",
+        "bytesLength": 4,
+        "readBack": "",
+        "readBackError": null
+      }
+    },
+    {
+      "case": "golden bytes simple record Account via FfiConverterTypeAccount.Write",
+      "ok": true,
+      "result": {
+        "converterType": "FubonNeo.Sdk.FfiConverterTypeAccount",
+        "converterVisibility": "internal",
+        "valueType": "FubonNeo.Sdk.Account",
+        "input": {
+          "$type": "FubonNeo.Sdk.Account",
+          "account": "1234567",
+          "accountType": "S",
+          "branchNo": "6460",
+          "name": "parity-name"
+        },
+        "allocationSize": 39,
+        "bytesHex": "0000000b7061726974792d6e616d65000000043634363000000007313233343536370000000153",
+        "bytesLength": 39,
+        "readBack": {
+          "$type": "FubonNeo.Sdk.Account",
+          "account": "1234567",
+          "accountType": "S",
+          "branchNo": "6460",
+          "name": "parity-name"
+        },
+        "readBackError": null
+      }
+    },
+    {
+      "case": "golden bytes record with optional/sequence/enum OrderResult via FfiConverterTypeOrderResult.Write",
+      "ok": true,
+      "result": {
+        "converterType": "FubonNeo.Sdk.FfiConverterTypeOrderResult",
+        "converterVisibility": "internal",
+        "valueType": "FubonNeo.Sdk.OrderResult",
+        "input": {
+          "$type": "FubonNeo.Sdk.OrderResult",
+          "account": "1234567",
+          "afterPrice": "1005",
+          "afterPriceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "afterQty": 1000,
+          "assetType": 0,
+          "beforePrice": "999",
+          "beforeQty": 2000,
+          "branchNo": "6460",
+          "buySell": {
+            "$enum": "FubonNeo.Sdk.BsAction",
+            "name": "Buy",
+            "value": 0
+          },
+          "date": "2026-12-19",
+          "details": [
+            {
+              "$type": "FubonNeo.Sdk.OrderDetail",
+              "afterPrice": "1000",
+              "afterQty": 1000,
+              "beforePrice": "999",
+              "beforeQty": 2000,
+              "errMsg": null,
+              "filledMoney": "1000000",
+              "functionType": 1,
+              "modifiedTime": "09:31:00",
+              "status": 10
+            }
+          ],
+          "errorMessage": null,
+          "filledMoney": 1000000,
+          "filledQty": 1000,
+          "functionType": 1,
+          "isPreOrder": false,
+          "lastTime": "09:30:00",
+          "market": "TSE",
+          "marketType": {
+            "$enum": "FubonNeo.Sdk.MarketType",
+            "name": "Common",
+            "value": 0
+          },
+          "orderNo": "A0001",
+          "orderType": {
+            "$enum": "FubonNeo.Sdk.OrderType",
+            "name": "Stock",
+            "value": 0
+          },
+          "price": "1000",
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "quantity": 2000,
+          "seqNo": "SEQ001",
+          "status": 10,
+          "stockNo": "2330",
+          "timeInForce": {
+            "$enum": "FubonNeo.Sdk.TimeInForce",
+            "name": "Rod",
+            "value": 0
+          },
+          "unit": 1,
+          "userDef": "parity"
+        },
+        "allocationSize": 277,
+        "bytesHex": "01000000010000000a323032362d31322d313900000006534551303031000000043634363000000007313233343536370100000005413030303101000000000100000003545345000000010100000004323333300100000001010000000101408f4000000000000100000000000007d00100000001010000000100010000000a010000000101408f680000000000010000000101000003e801000003e80100000000000f424001000007d001408f38000000000001000000067061726974790000000830393a33303a303000010000000101000000010000000830393a33313a30300100000000000007d00100000000000003e801408f38000000000001408f40000000000001412e848000000000010000000a00",
+        "bytesLength": 277,
+        "readBack": {
+          "$type": "FubonNeo.Sdk.OrderResult",
+          "account": "1234567",
+          "afterPrice": "1005",
+          "afterPriceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "afterQty": 1000,
+          "assetType": 0,
+          "beforePrice": "999",
+          "beforeQty": 2000,
+          "branchNo": "6460",
+          "buySell": {
+            "$enum": "FubonNeo.Sdk.BsAction",
+            "name": "Buy",
+            "value": 0
+          },
+          "date": "2026-12-19",
+          "details": [
+            {
+              "$type": "FubonNeo.Sdk.OrderDetail",
+              "afterPrice": "1000",
+              "afterQty": 1000,
+              "beforePrice": "999",
+              "beforeQty": 2000,
+              "errMsg": null,
+              "filledMoney": "1000000",
+              "functionType": 1,
+              "modifiedTime": "09:31:00",
+              "status": 10
+            }
+          ],
+          "errorMessage": null,
+          "filledMoney": 1000000,
+          "filledQty": 1000,
+          "functionType": 1,
+          "isPreOrder": false,
+          "lastTime": "09:30:00",
+          "market": "TSE",
+          "marketType": {
+            "$enum": "FubonNeo.Sdk.MarketType",
+            "name": "Common",
+            "value": 0
+          },
+          "orderNo": "A0001",
+          "orderType": {
+            "$enum": "FubonNeo.Sdk.OrderType",
+            "name": "Stock",
+            "value": 0
+          },
+          "price": "1000",
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "quantity": 2000,
+          "seqNo": "SEQ001",
+          "status": 10,
+          "stockNo": "2330",
+          "timeInForce": {
+            "$enum": "FubonNeo.Sdk.TimeInForce",
+            "name": "Rod",
+            "value": 0
+          },
+          "unit": 1,
+          "userDef": "parity"
+        },
+        "readBackError": null
+      }
+    },
+    {
+      "case": "golden bytes record FutOptOrderResult via FfiConverterTypeFutOptOrderResult.Write",
+      "ok": true,
+      "result": {
+        "converterType": "FubonNeo.Sdk.FfiConverterTypeFutOptOrderResult",
+        "converterVisibility": "internal",
+        "valueType": "FubonNeo.Sdk.FutOptOrderResult",
+        "input": {
+          "$type": "FubonNeo.Sdk.FutOptOrderResult",
+          "account": "7654321",
+          "afterLot": 2,
+          "afterPrice": "101",
+          "afterPriceType": {
+            "$enum": "FubonNeo.Sdk.FutOptPriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "assetType": 0,
+          "beforeLot": 3,
+          "beforePrice": "100",
+          "branchNo": "6460",
+          "buySell": {
+            "$enum": "FubonNeo.Sdk.BsAction",
+            "name": "Buy",
+            "value": 0
+          },
+          "buySellLeg2": null,
+          "callPut": {
+            "$enum": "FubonNeo.Sdk.CallPut",
+            "name": "Call",
+            "value": 0
+          },
+          "callPutLeg2": null,
+          "currency": "TWD",
+          "date": "2026-12-19",
+          "details": [
+            {
+              "$type": "FubonNeo.Sdk.FutOptOrderDetail",
+              "afterLot": 2,
+              "afterPrice": "100.5",
+              "beforeLot": 3,
+              "beforePrice": "100",
+              "errMsg": null,
+              "errorMessage": null,
+              "filledMoney": "201000",
+              "functionType": 1,
+              "modifiedTime": "09:31:00",
+              "status": 10
+            }
+          ],
+          "errorMessage": null,
+          "expiryDate": "202612",
+          "expiryDateLeg2": null,
+          "filledLot": 1,
+          "filledMoney": "100500",
+          "functionType": 1,
+          "isPreOrder": false,
+          "lastTime": "09:30:00",
+          "lot": 3,
+          "market": "TAIFEX",
+          "marketType": {
+            "$enum": "FubonNeo.Sdk.FutOptMarketType",
+            "name": "Future",
+            "value": 0
+          },
+          "orderNo": "F0001",
+          "orderType": {
+            "$enum": "FubonNeo.Sdk.FutOptOrderType",
+            "name": "New",
+            "value": 0
+          },
+          "price": "100.5",
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.FutOptPriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "seqNo": "FSEQ01",
+          "status": 10,
+          "strikePrice": "23000",
+          "strikePriceLeg2": null,
+          "symbol": "TXF202612",
+          "symbolLeg2": null,
+          "timeInForce": {
+            "$enum": "FubonNeo.Sdk.TimeInForce",
+            "name": "Rod",
+            "value": 0
+          },
+          "unit": 1,
+          "userDef": "parity-fo"
+        },
+        "allocationSize": 327,
+        "bytesHex": "01000000010000000a323032362d31322d3139000000064653455130310000000436343630000000073736353433323101000000054630303031010000000001000000065441494645580000000101000000095458463230323631320100000001010000000354574401000000063230323631320140d67600000000000100000001010000000100000000000100000001014059200000000000014059400000000000010000000000000003010000000201000000010100000001010000000a00010000000101000000010140f8894000000000010000000301405900000000000001000000097061726974792d666f0000000830393a33303a303000010000000101000000010000000830393a33313a303001000000000000000301000000000000000201405900000000000001405920000000000001410889400000000000010000000a00",
+        "bytesLength": 327,
+        "readBack": {
+          "$type": "FubonNeo.Sdk.FutOptOrderResult",
+          "account": "7654321",
+          "afterLot": 2,
+          "afterPrice": "101",
+          "afterPriceType": {
+            "$enum": "FubonNeo.Sdk.FutOptPriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "assetType": 0,
+          "beforeLot": 3,
+          "beforePrice": "100",
+          "branchNo": "6460",
+          "buySell": {
+            "$enum": "FubonNeo.Sdk.BsAction",
+            "name": "Buy",
+            "value": 0
+          },
+          "buySellLeg2": null,
+          "callPut": {
+            "$enum": "FubonNeo.Sdk.CallPut",
+            "name": "Call",
+            "value": 0
+          },
+          "callPutLeg2": null,
+          "currency": "TWD",
+          "date": "2026-12-19",
+          "details": [
+            {
+              "$type": "FubonNeo.Sdk.FutOptOrderDetail",
+              "afterLot": 2,
+              "afterPrice": "100.5",
+              "beforeLot": 3,
+              "beforePrice": "100",
+              "errMsg": null,
+              "errorMessage": null,
+              "filledMoney": "201000",
+              "functionType": 1,
+              "modifiedTime": "09:31:00",
+              "status": 10
+            }
+          ],
+          "errorMessage": null,
+          "expiryDate": "202612",
+          "expiryDateLeg2": null,
+          "filledLot": 1,
+          "filledMoney": "100500",
+          "functionType": 1,
+          "isPreOrder": false,
+          "lastTime": "09:30:00",
+          "lot": 3,
+          "market": "TAIFEX",
+          "marketType": {
+            "$enum": "FubonNeo.Sdk.FutOptMarketType",
+            "name": "Future",
+            "value": 0
+          },
+          "orderNo": "F0001",
+          "orderType": {
+            "$enum": "FubonNeo.Sdk.FutOptOrderType",
+            "name": "New",
+            "value": 0
+          },
+          "price": "100.5",
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.FutOptPriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "seqNo": "FSEQ01",
+          "status": 10,
+          "strikePrice": "23000",
+          "strikePriceLeg2": null,
+          "symbol": "TXF202612",
+          "symbolLeg2": null,
+          "timeInForce": {
+            "$enum": "FubonNeo.Sdk.TimeInForce",
+            "name": "Rod",
+            "value": 0
+          },
+          "unit": 1,
+          "userDef": "parity-fo"
+        },
+        "readBackError": null
+      }
+    },
+    {
+      "case": "golden bytes enum PriceType.Limit via FfiConverterTypePriceType.Write",
+      "ok": true,
+      "result": {
+        "converterType": "FubonNeo.Sdk.FfiConverterTypePriceType",
+        "converterVisibility": "internal",
+        "valueType": "FubonNeo.Sdk.PriceType",
+        "input": {
+          "$enum": "FubonNeo.Sdk.PriceType",
+          "name": "Limit",
+          "value": 0
+        },
+        "allocationSize": 4,
+        "bytesHex": "00000001",
+        "bytesLength": 4,
+        "readBack": {
+          "$enum": "FubonNeo.Sdk.PriceType",
+          "name": "Limit",
+          "value": 0
+        },
+        "readBackError": null
+      }
+    },
+    {
+      "case": "golden bytes optional i64 some via FfiConverterOptionalInt64.Write",
+      "ok": true,
+      "result": {
+        "converterType": "FubonNeo.Sdk.FfiConverterOptionalInt64",
+        "converterVisibility": "internal",
+        "valueType": "System.Int64",
+        "input": 42,
+        "allocationSize": 9,
+        "bytesHex": "01000000000000002a",
+        "bytesLength": 9,
+        "readBack": 42,
+        "readBackError": null
+      }
+    },
+    {
+      "case": "golden bytes optional i64 none via FfiConverterOptionalInt64.Write",
+      "ok": true,
+      "result": {
+        "converterType": "FubonNeo.Sdk.FfiConverterOptionalInt64",
+        "converterVisibility": "internal",
+        "valueType": null,
+        "input": null,
+        "allocationSize": 1,
+        "bytesHex": "00",
+        "bytesLength": 1,
+        "readBack": null,
+        "readBackError": null
+      }
+    },
+    {
+      "case": "golden bytes sequence<Account> via FfiConverterSequenceTypeAccount.Write",
+      "ok": true,
+      "result": {
+        "converterType": "FubonNeo.Sdk.FfiConverterSequenceTypeAccount",
+        "converterVisibility": "internal",
+        "valueType": "System.Collections.Generic.List`1[[FubonNeo.Sdk.Account, FubonNeo, Version=2.5.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "input": [
+          {
+            "$type": "FubonNeo.Sdk.Account",
+            "account": "1234567",
+            "accountType": "S",
+            "branchNo": "6460",
+            "name": "parity-name"
+          },
+          {
+            "$type": "FubonNeo.Sdk.Account",
+            "account": "7654321",
+            "accountType": "F",
+            "branchNo": "6461",
+            "name": "second"
+          }
+        ],
+        "allocationSize": 77,
+        "bytesHex": "000000020000000b7061726974792d6e616d65000000043634363000000007313233343536370000000153000000067365636f6e64000000043634363100000007373635343332310000000146",
+        "bytesLength": 77,
+        "readBack": [
+          {
+            "$type": "FubonNeo.Sdk.Account",
+            "account": "1234567",
+            "accountType": "S",
+            "branchNo": "6460",
+            "name": "parity-name"
+          },
+          {
+            "$type": "FubonNeo.Sdk.Account",
+            "account": "7654321",
+            "accountType": "F",
+            "branchNo": "6461",
+            "name": "second"
+          }
+        ],
+        "readBackError": null
+      }
+    },
+    {
+      "case": "golden bytes ModifyPrice (make_modify output) via FfiConverterTypeModifyPrice.Write",
+      "ok": true,
+      "result": {
+        "converterType": "FubonNeo.Sdk.FfiConverterTypeModifyPrice",
+        "converterVisibility": "internal",
+        "valueType": "FubonNeo.Sdk.ModifyPrice",
+        "input": {
+          "$type": "FubonNeo.Sdk.ModifyPrice",
+          "asty": "1",
+          "date": "2026-12-19",
+          "marketType": {
+            "$enum": "FubonNeo.Sdk.MarketType",
+            "name": "Common",
+            "value": 0
+          },
+          "newPrice": "1010",
+          "newPriceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "orderNo": "A0001",
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "stockNo": "2330",
+          "txse": "SEQ001"
+        },
+        "allocationSize": 68,
+        "bytesHex": "000000065345513030310000000541303030310000000a323032362d31322d31390000000131000000010000000432333330010000000431303130010000000100000001",
+        "bytesLength": 68,
+        "readBack": {
+          "$type": "FubonNeo.Sdk.ModifyPrice",
+          "asty": "1",
+          "date": "2026-12-19",
+          "marketType": {
+            "$enum": "FubonNeo.Sdk.MarketType",
+            "name": "Common",
+            "value": 0
+          },
+          "newPrice": "1010",
+          "newPriceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "orderNo": "A0001",
+          "priceType": {
+            "$enum": "FubonNeo.Sdk.PriceType",
+            "name": "Limit",
+            "value": 0
+          },
+          "stockNo": "2330",
+          "txse": "SEQ001"
+        },
+        "readBackError": null
+      }
+    },
+    {
+      "case": "FubonSDK Dispose + mock server final frames",
+      "ok": true,
+      "result": {
+        "mockUrl": "ws://127.0.0.1:46407/TASP/XCPXWS",
+        "mockServerFrames": [
+          {
+            "handshakeRequest": "GET /TASP/XCPXWS HTTP/1.1\r\nHost: 127.0.0.1:46407\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: efYcGlNKZgNzYXJmiIh3TA==\r\n\r\n"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+[package]
+name = "fubon-neo"
+version = "2.5.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Fubon Neo API Rust SDK：Rust 直呼官方 libfubon UniFFI scaffolding，1:1 對齊官方函數（含行情層）"
+publish = false
+
+[lib]
+name = "fubon_neo"
+path = "src/lib.rs"
+
+[features]
+default = ["marketdata"]
+# 行情層（Fugle marketdata REST / WebSocket）。關閉後只剩 core 交易/帳務函數，無外部相依。
+marketdata = ["dep:tokio", "dep:tokio-tungstenite", "dep:futures-util", "dep:ureq", "dep:serde_json"]
+
+[dependencies]
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"], optional = true }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"], optional = true }
+futures-util = { version = "0.3", optional = true }
+ureq = { version = "3", optional = true }
+serde_json = { version = "1", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "time"] }
+tokio-tungstenite = "0.26"
+futures-util = "0.3"

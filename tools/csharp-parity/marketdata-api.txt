@@ -1,0 +1,911 @@
+Fugle market-data public API (subset of api-surface, incl. FubonSDK/MarketData/FugleRealtime)
+Types: 85; REST endpoint methods: 32; WS declared methods: 12; QueryModels types: 54
+
+== class FubonNeo.Sdk.FubonSDK
+   base: FubonNeo.Sdk.FubonCore
+   interfaces: FubonNeo.Sdk.IFubonCore, System.IDisposable
+   ctor FubonSDK()
+   ctor FubonSDK(System.String url)
+   ctor FubonSDK(System.UInt64 pongInteval, System.Int64 missedCount, System.String url)
+   field FubonNeo.Sdk.MarketData MarketData
+   field System.Action<System.String, System.String> OnEvent
+   field System.Action<System.String, FubonNeo.Sdk.FilledData> OnFilled
+   field System.Action<System.String, FubonNeo.Sdk.FutOptFilledData> OnFutoptFilled
+   field System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult> OnFutoptOrder
+   field System.Action<System.String, FubonNeo.Sdk.FutOptOrderResult> OnFutoptOrderChanged
+   field System.Action<System.String, FubonNeo.Sdk.OrderResult> OnOrder
+   field System.Action<System.String, FubonNeo.Sdk.OrderResult> OnOrderChanged
+   prop FubonNeo.Sdk.Accounting Accounting { get; }
+   prop FubonNeo.Sdk.FutOptFunctions FutOpt { get; }
+   prop FubonNeo.Sdk.FutOptAccounting FutOptAccounting { get; }
+   prop FubonNeo.Sdk.StockFunctions Stock { get; }
+   method System.Void InitRealtime(FugleMarketData.WebsocketModels.Mode mode = Speed, FugleMarketData.WebsocketClient.WebsocketVersionOptions versions = null, System.String baseUrl = null)
+   method System.Void RegisterCallback(FubonNeo.Sdk.Callback callback)
+   inherited-method [FubonNeo.Sdk.FubonCore] FubonNeo.Sdk.LoginResponse ApikeyDmaLogin(System.String personalId, System.String apiKey)
+   inherited-method [FubonNeo.Sdk.FubonCore] FubonNeo.Sdk.LoginResponse ApikeyLogin(System.String personalId, System.String apiKey, System.String certPath, System.String certPass = null)
+   inherited-method [FubonNeo.Sdk.FubonCore] System.Void Destroy()
+   inherited-method [FubonNeo.Sdk.FubonCore] System.Void Dispose()
+   inherited-method [FubonNeo.Sdk.FubonCore] FubonNeo.Sdk.LoginResponse DmaLogin(System.String personalId, System.String password)
+   inherited-method [FubonNeo.Sdk.FubonCore] System.String ExchangeRealtimeToken()
+   inherited-method [FubonNeo.Sdk.FubonCore] FubonNeo.Sdk.SdkRef GetRef()
+   inherited-method [FubonNeo.Sdk.FubonCore] System.Void InnerRegisterCallback(FubonNeo.Sdk.Callback callback)
+   inherited-method [FubonNeo.Sdk.FubonCore] FubonNeo.Sdk.LoginResponse Login(System.String personalId, System.String password, System.String certPath, System.String certPass = null)
+   inherited-method [FubonNeo.Sdk.FubonCore] System.Boolean Logout()
+   inherited-method [FubonNeo.Sdk.FubonCore] System.String RealtimeWsUrl(System.String mode)
+   inherited-method [FubonNeo.Sdk.FubonCore] FubonNeo.Sdk.VecRecoverResponse RecoverEventData()
+
+== class FubonNeo.Sdk.FugleRealtime
+   interfaces: FubonNeo.Sdk.IFugleRealtime, System.IDisposable
+   ctor FugleRealtime()
+   ctor FugleRealtime(System.IntPtr pointer)
+   method System.Void Destroy()
+   method System.Void Dispose()
+   method System.String FubonWsUrl()
+   method System.String RealtimeRestUrl()
+   method System.String RealtimeWsNormalUrl()
+   method System.String RealtimeWsSpeedUrl()
+
+== class FubonNeo.Sdk.MarketData
+   ctor MarketData(System.String apiKey, FugleMarketData.WebsocketModels.Mode mode, FugleMarketData.WebsocketClient.WebsocketVersionOptions versions = null, System.String baseUrl = null)
+   prop FugleMarketData.HttpClient.FugleHttpClientFactory RestClient { get; }
+   prop FugleMarketData.WebsocketClient.FugleWebsocketClientFactory WebSocketClient { get; }
+
+== abstract class FugleMarketData.HttpClient.BaseClient
+   ctor BaseClient(System.Net.Http.HttpClient client)
+
+== sealed class FugleMarketData.HttpClient.FugleFutOptHttpClient
+   base: FugleMarketData.HttpClient.FugleHttpClient
+   ctor FugleFutOptHttpClient(System.String token, System.Net.Http.HttpMessageHandler handler = null)
+   field FugleMarketData.HttpClient.FutureOption.Historical Historical
+   field FugleMarketData.HttpClient.FutureOption.Intraday Intraday
+   inherited-prop [FugleMarketData.HttpClient.FugleHttpClient] System.String Token
+   inherited-prop [FugleMarketData.HttpClient.FugleHttpClient] System.Uri Uri
+
+== abstract class FugleMarketData.HttpClient.FugleHttpClient
+   ctor FugleHttpClient(System.String token, System.Net.Http.HttpMessageHandler handler = null)
+   prop System.String Token { get; }
+   prop System.Uri Uri { get; }
+
+== class FugleMarketData.HttpClient.FugleHttpClientFactory
+   prop FugleMarketData.HttpClient.FugleFutOptHttpClient FutureOption { get; }
+   prop FugleMarketData.HttpClient.FugleStockHttpClient Stock { get; }
+   method static FugleMarketData.HttpClient.FugleHttpClientFactory Create(System.String token, System.Net.Http.HttpMessageHandler handler = null)
+
+== sealed class FugleMarketData.HttpClient.FugleStockHttpClient
+   base: FugleMarketData.HttpClient.FugleHttpClient
+   ctor FugleStockHttpClient(System.String token, System.Net.Http.HttpMessageHandler handler = null)
+   field FugleMarketData.HttpClient.Stock.CorporateActions CorporateActions
+   field FugleMarketData.HttpClient.Stock.History History
+   field FugleMarketData.HttpClient.Stock.Intraday Intraday
+   field FugleMarketData.HttpClient.Stock.Ownership Ownership
+   field FugleMarketData.HttpClient.Stock.Snapshot Snapshot
+   field FugleMarketData.HttpClient.Stock.Technical Technical
+   inherited-prop [FugleMarketData.HttpClient.FugleHttpClient] System.String Token
+   inherited-prop [FugleMarketData.HttpClient.FugleHttpClient] System.Uri Uri
+
+== sealed class FugleMarketData.HttpClient.FutureOption.Historical
+   base: FugleMarketData.HttpClient.BaseClient
+   ctor Historical(System.Net.Http.HttpClient client)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Candles(System.String product, FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Daily(System.String product, FugleMarketData.QueryModels.FuOpt.Historical.DailyRequest request = null)
+
+== sealed class FugleMarketData.HttpClient.FutureOption.Intraday
+   base: FugleMarketData.HttpClient.BaseClient
+   ctor Intraday(System.Net.Http.HttpClient client)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Candles(System.String symbol, FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Products(FugleMarketData.QueryModels.FuOpt.FutOptType type = Future, FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Quote(System.String symbol, FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Ticker(System.String symbol, FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Tickers(FugleMarketData.QueryModels.FuOpt.FutOptType type = Future, FugleMarketData.QueryModels.FuOpt.Intraday.TickersRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Trades(System.String symbol, FugleMarketData.QueryModels.FuOpt.Intraday.TradesRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Volumes(System.String symbol, FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest request = null)
+
+== sealed class FugleMarketData.HttpClient.Stock.CorporateActions
+   base: FugleMarketData.HttpClient.BaseClient
+   ctor CorporateActions(System.Net.Http.HttpClient client)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> CapitalChanges(FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Dividends(FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> ListingApplicants(FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest request = null)
+
+== sealed class FugleMarketData.HttpClient.Stock.History
+   base: FugleMarketData.HttpClient.BaseClient
+   ctor History(System.Net.Http.HttpClient client)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Candles(System.String symbol, FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Stats(System.String symbol)
+
+== sealed class FugleMarketData.HttpClient.Stock.Intraday
+   base: FugleMarketData.HttpClient.BaseClient
+   ctor Intraday(System.Net.Http.HttpClient client)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Candles(System.String symbol, FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Quote(System.String symbol, FugleMarketData.QueryModels.Stock.Intraday.QuoteRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Ticker(System.String symbol, FugleMarketData.QueryModels.Stock.Intraday.TickerRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Tickers(FugleMarketData.QueryModels.Stock.Intraday.TickersType type = Equity, FugleMarketData.QueryModels.Stock.Intraday.TickersRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Trades(System.String symbol, FugleMarketData.QueryModels.Stock.Intraday.TradeRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Volume(System.String symbol, FugleMarketData.QueryModels.Stock.Intraday.VolumeRequest request = null)
+
+== sealed class FugleMarketData.HttpClient.Stock.Ownership
+   base: FugleMarketData.HttpClient.BaseClient
+   ctor Ownership(System.Net.Http.HttpClient client)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> DirectorHoldings(System.String symbol, FugleMarketData.QueryModels.Stock.Ownership.DirectorHoldingsRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> EtfHoldings(System.String symbol, FugleMarketData.QueryModels.Stock.Ownership.EtfHoldingsRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> InstitutionalTrades(System.String symbol, FugleMarketData.QueryModels.Stock.Ownership.InstitutionalTradesRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> TdccDistribution(System.String symbol, FugleMarketData.QueryModels.Stock.Ownership.TdccDistributionRequest request = null)
+
+== sealed class FugleMarketData.HttpClient.Stock.Snapshot
+   base: FugleMarketData.HttpClient.BaseClient
+   ctor Snapshot(System.Net.Http.HttpClient client)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Actives(FugleMarketData.QueryModels.MarketType market = TSE, FugleMarketData.QueryModels.TradeType trade = Volume)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Movers(FugleMarketData.QueryModels.MarketType market = TSE, FugleMarketData.QueryModels.DirectionType direction = Up, FugleMarketData.QueryModels.ChangeType change = Percent, FugleMarketData.QueryModels.Stock.Snapshot.MoverRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Quotes(FugleMarketData.QueryModels.MarketType market = TSE)
+
+== sealed class FugleMarketData.HttpClient.Stock.Technical
+   base: FugleMarketData.HttpClient.BaseClient
+   ctor Technical(System.Net.Http.HttpClient client)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Bb(System.String symbol, FugleMarketData.QueryModels.Stock.Technical.BbRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Kdj(System.String symbol, FugleMarketData.QueryModels.Stock.Technical.KdjRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Macd(System.String symbol, FugleMarketData.QueryModels.Stock.Technical.MacdRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Rsi(System.String symbol, FugleMarketData.QueryModels.Stock.Technical.RsiRequest request = null)
+   method System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> Sma(System.String symbol, FugleMarketData.QueryModels.Stock.Technical.SmaRequest request = null)
+
+== sealed class FugleMarketData.Lib.ArrayBufferWriterTool`1
+   interfaces: System.Buffers.IBufferWriter<T>
+   ctor ArrayBufferWriterTool`1()
+   ctor ArrayBufferWriterTool`1(System.Int32 initialCapacity)
+   prop System.Int32 Capacity { get; }
+   prop System.Int32 FreeCapacity { get; }
+   prop System.Int32 WrittenCount { get; }
+   prop System.ReadOnlyMemory<T> WrittenMemory { get; }
+   prop System.ReadOnlySpan<T> WrittenSpan { get; }
+   method System.Void Advance(System.Int32 count)
+   method System.Void Clear()
+   method System.Memory<T> GetMemory(System.Int32 sizeHint = 0)
+   method System.Span<T> GetSpan(System.Int32 sizeHint = 0)
+   method System.Void ResetWrittenCount()
+
+== abstract class FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   method System.String ToQueryString(System.String uri = "")
+
+== abstract class FugleMarketData.QueryModels.BaseTickerRequest
+   base: FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   prop System.Nullable<FugleMarketData.QueryModels.TickerType> Type { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+
+== enum FugleMarketData.QueryModels.ChangeType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Percent = 0
+   Value = 1
+   field static FugleMarketData.QueryModels.ChangeType Percent = 0
+   field static FugleMarketData.QueryModels.ChangeType Value = 1
+   field System.Int32 value__
+
+== enum FugleMarketData.QueryModels.DirectionType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Up = 0
+   Down = 1
+   field static FugleMarketData.QueryModels.DirectionType Down = 1
+   field static FugleMarketData.QueryModels.DirectionType Up = 0
+   field System.Int32 value__
+
+== enum FugleMarketData.QueryModels.FieldsType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Open = 1
+   High = 2
+   Low = 4
+   Close = 8
+   Volume = 16
+   Turnover = 32
+   Change = 64
+   Average = 128
+   All = 255
+   field static FugleMarketData.QueryModels.FieldsType All = 255
+   field static FugleMarketData.QueryModels.FieldsType Average = 128
+   field static FugleMarketData.QueryModels.FieldsType Change = 64
+   field static FugleMarketData.QueryModels.FieldsType Close = 8
+   field static FugleMarketData.QueryModels.FieldsType High = 2
+   field static FugleMarketData.QueryModels.FieldsType Low = 4
+   field static FugleMarketData.QueryModels.FieldsType Open = 1
+   field static FugleMarketData.QueryModels.FieldsType Turnover = 32
+   field static FugleMarketData.QueryModels.FieldsType Volume = 16
+   field System.Int32 value__
+
+== enum FugleMarketData.QueryModels.FuOpt.ContractType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   I = 0
+   R = 1
+   B = 2
+   C = 3
+   S = 4
+   E = 5
+   field static FugleMarketData.QueryModels.FuOpt.ContractType B = 2
+   field static FugleMarketData.QueryModels.FuOpt.ContractType C = 3
+   field static FugleMarketData.QueryModels.FuOpt.ContractType E = 5
+   field static FugleMarketData.QueryModels.FuOpt.ContractType I = 0
+   field static FugleMarketData.QueryModels.FuOpt.ContractType R = 1
+   field static FugleMarketData.QueryModels.FuOpt.ContractType S = 4
+   field System.Int32 value__
+
+== enum FugleMarketData.QueryModels.FuOpt.FutOptCallPut
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Call = 0
+   Put = 1
+   field static FugleMarketData.QueryModels.FuOpt.FutOptCallPut Call = 0
+   field static FugleMarketData.QueryModels.FuOpt.FutOptCallPut Put = 1
+   field System.Int32 value__
+
+== enum FugleMarketData.QueryModels.FuOpt.FutOptExchangeType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   TaiFex = 0
+   field static FugleMarketData.QueryModels.FuOpt.FutOptExchangeType TaiFex = 0
+   field System.Int32 value__
+
+== enum FugleMarketData.QueryModels.FuOpt.FutOptType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Future = 0
+   Option = 1
+   field static FugleMarketData.QueryModels.FuOpt.FutOptType Future = 0
+   field static FugleMarketData.QueryModels.FuOpt.FutOptType Option = 1
+   field System.Int32 value__
+
+== sealed class FugleMarketData.QueryModels.FuOpt.Historical.DailyRequest
+   base: FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor DailyRequest()
+   ctor DailyRequest(System.Nullable<System.DateTime> date = null, System.Nullable<FugleMarketData.QueryModels.FuOpt.TradeSession> session = null, System.String contractMonth = null)
+   prop System.String ContractMonth { get; set; }
+   prop System.Nullable<System.DateTime> Date { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.TradeSession> Session { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+
+== sealed class FugleMarketData.QueryModels.FuOpt.Historical.HistoricalCandlesRequest
+   base: FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor HistoricalCandlesRequest()
+   ctor HistoricalCandlesRequest(System.Nullable<System.DateTime> from = null, System.Nullable<System.DateTime> to = null, System.Nullable<FugleMarketData.QueryModels.FuOpt.Historical.HistoricalTimeFrame> timeFrame = null, System.Nullable<FugleMarketData.QueryModels.FuOpt.Historical.HistoricalFieldsType> fields = null, System.String contractMonth = null, System.Nullable<FugleMarketData.QueryModels.FuOpt.Historical.HistoricalSortType> sort = null, System.Nullable<FugleMarketData.QueryModels.FuOpt.TradeSession> session = null, System.Nullable<System.Decimal> strikePrice = null, System.Nullable<FugleMarketData.QueryModels.FuOpt.FutOptCallPut> callPut = null)
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.FutOptCallPut> CallPut { get; set; }
+   prop System.String ContractMonth { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.Historical.HistoricalFieldsType> Fields { get; set; }
+   prop System.Nullable<System.DateTime> From { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.TradeSession> Session { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.Historical.HistoricalSortType> Sort { get; set; }
+   prop System.Nullable<System.Decimal> StrikePrice { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.Historical.HistoricalTimeFrame> TimeFrame { get; set; }
+   prop System.Nullable<System.DateTime> To { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+
+== enum FugleMarketData.QueryModels.FuOpt.Historical.HistoricalFieldsType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Open = 1
+   High = 2
+   Low = 4
+   Close = 8
+   Volume = 16
+   Average = 32
+   Transaction = 64
+   Change = 128
+   All = 255
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalFieldsType All = 255
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalFieldsType Average = 32
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalFieldsType Change = 128
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalFieldsType Close = 8
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalFieldsType High = 2
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalFieldsType Low = 4
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalFieldsType Open = 1
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalFieldsType Transaction = 64
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalFieldsType Volume = 16
+   field System.Int32 value__
+
+== enum FugleMarketData.QueryModels.FuOpt.Historical.HistoricalSortType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Asc = 0
+   Desc = 1
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalSortType Asc = 0
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalSortType Desc = 1
+   field System.Int32 value__
+
+== enum FugleMarketData.QueryModels.FuOpt.Historical.HistoricalTimeFrame
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Day = 0
+   Week = 1
+   Month = 2
+   OneMin = 3
+   FiveMin = 4
+   TenMin = 5
+   FifteenMin = 6
+   ThirtyMin = 7
+   SixtyMin = 8
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalTimeFrame Day = 0
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalTimeFrame FifteenMin = 6
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalTimeFrame FiveMin = 4
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalTimeFrame Month = 2
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalTimeFrame OneMin = 3
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalTimeFrame SixtyMin = 8
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalTimeFrame TenMin = 5
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalTimeFrame ThirtyMin = 7
+   field static FugleMarketData.QueryModels.FuOpt.Historical.HistoricalTimeFrame Week = 1
+   field System.Int32 value__
+
+== class FugleMarketData.QueryModels.FuOpt.Intraday.CandlesRequest
+   base: FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor CandlesRequest()
+   ctor CandlesRequest(System.Nullable<FugleMarketData.QueryModels.FuOpt.TradeSession> session = null, System.Nullable<FugleMarketData.QueryModels.FuOpt.Intraday.CandlesTimeFrame> timeFrame = null)
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.TradeSession> Session { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.Intraday.CandlesTimeFrame> TimeFrame { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+
+== enum FugleMarketData.QueryModels.FuOpt.Intraday.CandlesTimeFrame
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   OneMin = 1
+   FiveMin = 5
+   TenMin = 10
+   FifteenMin = 15
+   ThirtyMin = 30
+   SixtyMin = 60
+   field static FugleMarketData.QueryModels.FuOpt.Intraday.CandlesTimeFrame FifteenMin = 15
+   field static FugleMarketData.QueryModels.FuOpt.Intraday.CandlesTimeFrame FiveMin = 5
+   field static FugleMarketData.QueryModels.FuOpt.Intraday.CandlesTimeFrame OneMin = 1
+   field static FugleMarketData.QueryModels.FuOpt.Intraday.CandlesTimeFrame SixtyMin = 60
+   field static FugleMarketData.QueryModels.FuOpt.Intraday.CandlesTimeFrame TenMin = 10
+   field static FugleMarketData.QueryModels.FuOpt.Intraday.CandlesTimeFrame ThirtyMin = 30
+   field System.Int32 value__
+
+== enum FugleMarketData.QueryModels.FuOpt.Intraday.ProductStatus
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   N = 0
+   P = 1
+   U = 2
+   field static FugleMarketData.QueryModels.FuOpt.Intraday.ProductStatus N = 0
+   field static FugleMarketData.QueryModels.FuOpt.Intraday.ProductStatus P = 1
+   field static FugleMarketData.QueryModels.FuOpt.Intraday.ProductStatus U = 2
+   field System.Int32 value__
+
+== class FugleMarketData.QueryModels.FuOpt.Intraday.ProductsRequest
+   base: FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor ProductsRequest()
+   ctor ProductsRequest(System.Nullable<FugleMarketData.QueryModels.FuOpt.FutOptExchangeType> exchange, System.Nullable<FugleMarketData.QueryModels.FuOpt.SessionType> session, System.Nullable<FugleMarketData.QueryModels.FuOpt.ContractType> contractType, System.Nullable<FugleMarketData.QueryModels.FuOpt.Intraday.ProductStatus> productStatus)
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.ContractType> ContractType { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.FutOptExchangeType> Exchange { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.Intraday.ProductStatus> ProductStatus { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.SessionType> Session { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+
+== class FugleMarketData.QueryModels.FuOpt.Intraday.TickerVolumeRequest
+   base: FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor TickerVolumeRequest()
+   ctor TickerVolumeRequest(System.Nullable<FugleMarketData.QueryModels.FuOpt.TradeSession> session)
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.TradeSession> Session { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+
+== class FugleMarketData.QueryModels.FuOpt.Intraday.TickersRequest
+   base: FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor TickersRequest()
+   ctor TickersRequest(System.Nullable<FugleMarketData.QueryModels.FuOpt.FutOptExchangeType> exchange, System.Nullable<FugleMarketData.QueryModels.FuOpt.SessionType> session, System.String product, System.Nullable<FugleMarketData.QueryModels.FuOpt.ContractType> contractType)
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.ContractType> ContractType { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.FutOptExchangeType> Exchange { get; set; }
+   prop System.Nullable<System.Boolean> IsSpread { get; set; }
+   prop System.String Product { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.SessionType> Session { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+
+== class FugleMarketData.QueryModels.FuOpt.Intraday.TradesRequest
+   base: FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor TradesRequest()
+   ctor TradesRequest(System.Nullable<FugleMarketData.QueryModels.FuOpt.TradeSession> session = null, System.Nullable<System.Int32> offset = null, System.Nullable<System.Int32> limit = null)
+   prop System.Nullable<System.Boolean> IsTrial { get; set; }
+   prop System.Nullable<System.Int32> Limit { get; set; }
+   prop System.Nullable<System.Int32> Offset { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.FuOpt.TradeSession> Session { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+
+== enum FugleMarketData.QueryModels.FuOpt.SessionType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Regular = 0
+   AfterHours = 1
+   field static FugleMarketData.QueryModels.FuOpt.SessionType AfterHours = 1
+   field static FugleMarketData.QueryModels.FuOpt.SessionType Regular = 0
+   field System.Int32 value__
+
+== enum FugleMarketData.QueryModels.FuOpt.TradeSession
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   AfterHours = 0
+   field static FugleMarketData.QueryModels.FuOpt.TradeSession AfterHours = 0
+   field System.Int32 value__
+
+== interface FugleMarketData.QueryModels.IQueryModel
+   method System.String ToQueryString(System.String uri)
+
+== enum FugleMarketData.QueryModels.MarketType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   TSE = 0
+   OTC = 1
+   ESB = 2
+   TIB = 3
+   PSB = 4
+   field static FugleMarketData.QueryModels.MarketType ESB = 2
+   field static FugleMarketData.QueryModels.MarketType OTC = 1
+   field static FugleMarketData.QueryModels.MarketType PSB = 4
+   field static FugleMarketData.QueryModels.MarketType TIB = 3
+   field static FugleMarketData.QueryModels.MarketType TSE = 0
+   field System.Int32 value__
+
+== class FugleMarketData.QueryModels.Stock.CorporateActions.CorporateActionsRequest
+   base: FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor CorporateActionsRequest()
+   prop System.Nullable<System.DateTime> EndDate { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.Stock.CorporateActions.SortType> Sort { get; set; }
+   prop System.Nullable<System.DateTime> StartDate { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+
+== enum FugleMarketData.QueryModels.Stock.CorporateActions.SortType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Asc = 0
+   Desc = 1
+   field static FugleMarketData.QueryModels.Stock.CorporateActions.SortType Asc = 0
+   field static FugleMarketData.QueryModels.Stock.CorporateActions.SortType Desc = 1
+   field System.Int32 value__
+
+== sealed class FugleMarketData.QueryModels.Stock.History.HistoryCandlesRequest
+   base: FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor HistoryCandlesRequest()
+   ctor HistoryCandlesRequest(System.DateTime from, System.DateTime to, System.Nullable<FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame> timeFrame = null, System.Nullable<FugleMarketData.QueryModels.FieldsType> fields = null, System.Nullable<System.Boolean> adjusted = null, System.Nullable<FugleMarketData.QueryModels.Stock.History.SortType> sort = null)
+   prop System.Nullable<System.Boolean> Adjusted { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.FieldsType> Fields { get; set; }
+   prop System.Nullable<System.DateTime> From { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.Stock.History.SortType> Sort { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame> TimeFrame { get; set; }
+   prop System.Nullable<System.DateTime> To { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+
+== enum FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   OneMin = 1
+   ThreeMin = 3
+   FiveMin = 5
+   TenMin = 10
+   FifteenMin = 15
+   ThirtyMin = 30
+   SixtyMin = 60
+   Month = -3
+   Week = -2
+   Day = -1
+   field static FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame Day = -1
+   field static FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame FifteenMin = 15
+   field static FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame FiveMin = 5
+   field static FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame Month = -3
+   field static FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame OneMin = 1
+   field static FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame SixtyMin = 60
+   field static FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame TenMin = 10
+   field static FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame ThirtyMin = 30
+   field static FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame ThreeMin = 3
+   field static FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame Week = -2
+   field System.Int32 value__
+
+== enum FugleMarketData.QueryModels.Stock.History.SortType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Asc = 0
+   Desc = 1
+   field static FugleMarketData.QueryModels.Stock.History.SortType Asc = 0
+   field static FugleMarketData.QueryModels.Stock.History.SortType Desc = 1
+   field System.Int32 value__
+
+== enum FugleMarketData.QueryModels.Stock.Intraday.ExchangeType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   TWSE = 0
+   TPEx = 1
+   field static FugleMarketData.QueryModels.Stock.Intraday.ExchangeType TPEx = 1
+   field static FugleMarketData.QueryModels.Stock.Intraday.ExchangeType TWSE = 0
+   field System.Int32 value__
+
+== sealed class FugleMarketData.QueryModels.Stock.Intraday.IntradayCandlesRequest
+   base: FugleMarketData.QueryModels.BaseTickerRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor IntradayCandlesRequest(System.Nullable<FugleMarketData.QueryModels.TickerType> tickerType = null, System.Nullable<FugleMarketData.QueryModels.Stock.Intraday.IntradayTimeFrame> timeFrame = null)
+   prop System.Nullable<FugleMarketData.QueryModels.Stock.Intraday.IntradayTimeFrame> TimeFrame { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+   inherited-prop [FugleMarketData.QueryModels.BaseTickerRequest] System.Nullable<FugleMarketData.QueryModels.TickerType> Type
+
+== enum FugleMarketData.QueryModels.Stock.Intraday.IntradayTimeFrame
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   OneMin = 1
+   FiveMin = 5
+   TenMin = 10
+   FifteenMin = 15
+   ThirtyMin = 30
+   SixtyMin = 60
+   field static FugleMarketData.QueryModels.Stock.Intraday.IntradayTimeFrame FifteenMin = 15
+   field static FugleMarketData.QueryModels.Stock.Intraday.IntradayTimeFrame FiveMin = 5
+   field static FugleMarketData.QueryModels.Stock.Intraday.IntradayTimeFrame OneMin = 1
+   field static FugleMarketData.QueryModels.Stock.Intraday.IntradayTimeFrame SixtyMin = 60
+   field static FugleMarketData.QueryModels.Stock.Intraday.IntradayTimeFrame TenMin = 10
+   field static FugleMarketData.QueryModels.Stock.Intraday.IntradayTimeFrame ThirtyMin = 30
+   field System.Int32 value__
+
+== sealed class FugleMarketData.QueryModels.Stock.Intraday.QuoteRequest
+   base: FugleMarketData.QueryModels.BaseTickerRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor QuoteRequest(System.Nullable<FugleMarketData.QueryModels.TickerType> tickerType = null)
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+   inherited-prop [FugleMarketData.QueryModels.BaseTickerRequest] System.Nullable<FugleMarketData.QueryModels.TickerType> Type
+
+== sealed class FugleMarketData.QueryModels.Stock.Intraday.TickerRequest
+   base: FugleMarketData.QueryModels.BaseTickerRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor TickerRequest(System.Nullable<FugleMarketData.QueryModels.TickerType> tickerType = null)
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+   inherited-prop [FugleMarketData.QueryModels.BaseTickerRequest] System.Nullable<FugleMarketData.QueryModels.TickerType> Type
+
+== sealed class FugleMarketData.QueryModels.Stock.Intraday.TickersRequest
+   base: FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor TickersRequest()
+   ctor TickersRequest(FugleMarketData.QueryModels.MarketType marketType, FugleMarketData.QueryModels.Stock.Intraday.ExchangeType exchangeType, System.String industry, System.Boolean isNormal, System.Boolean isAttention, System.Boolean isDisposition, System.Boolean isHalted)
+   prop System.Nullable<FugleMarketData.QueryModels.Stock.Intraday.ExchangeType> Exchange { get; set; }
+   prop System.String Industry { get; set; }
+   prop System.Nullable<System.Boolean> IsAttention { get; set; }
+   prop System.Nullable<System.Boolean> IsDisposition { get; set; }
+   prop System.Nullable<System.Boolean> IsHalted { get; set; }
+   prop System.Nullable<System.Boolean> IsNormal { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.MarketType> Market { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+
+== enum FugleMarketData.QueryModels.Stock.Intraday.TickersType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Equity = 0
+   Index = 1
+   Warrant = 2
+   OddLot = 3
+   field static FugleMarketData.QueryModels.Stock.Intraday.TickersType Equity = 0
+   field static FugleMarketData.QueryModels.Stock.Intraday.TickersType Index = 1
+   field static FugleMarketData.QueryModels.Stock.Intraday.TickersType OddLot = 3
+   field static FugleMarketData.QueryModels.Stock.Intraday.TickersType Warrant = 2
+   field System.Int32 value__
+
+== sealed class FugleMarketData.QueryModels.Stock.Intraday.TradeRequest
+   base: FugleMarketData.QueryModels.BaseTickerRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor TradeRequest(System.Nullable<FugleMarketData.QueryModels.TickerType> tickerType = null, System.Nullable<System.Int32> offset = null, System.Nullable<System.Int32> limit = null)
+   prop System.Nullable<System.Int32> Limit { get; set; }
+   prop System.Nullable<System.Int32> Offset { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+   inherited-prop [FugleMarketData.QueryModels.BaseTickerRequest] System.Nullable<FugleMarketData.QueryModels.TickerType> Type
+
+== sealed class FugleMarketData.QueryModels.Stock.Intraday.VolumeRequest
+   base: FugleMarketData.QueryModels.BaseTickerRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor VolumeRequest(System.Nullable<FugleMarketData.QueryModels.TickerType> tickerType = null)
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+   inherited-prop [FugleMarketData.QueryModels.BaseTickerRequest] System.Nullable<FugleMarketData.QueryModels.TickerType> Type
+
+== sealed class FugleMarketData.QueryModels.Stock.Ownership.DirectorHoldingsRequest
+   base: FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor DirectorHoldingsRequest()
+   ctor DirectorHoldingsRequest(System.Nullable<System.DateTime> from = null, System.Nullable<System.DateTime> to = null, System.Nullable<FugleMarketData.QueryModels.Stock.History.SortType> sort = null)
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+   inherited-prop [FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest] System.Nullable<System.DateTime> From
+   inherited-prop [FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest] System.Nullable<FugleMarketData.QueryModels.Stock.History.SortType> Sort
+   inherited-prop [FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest] System.Nullable<System.DateTime> To
+
+== sealed class FugleMarketData.QueryModels.Stock.Ownership.EtfHoldingsRequest
+   base: FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor EtfHoldingsRequest()
+   ctor EtfHoldingsRequest(System.Nullable<System.DateTime> from = null, System.Nullable<System.DateTime> to = null, System.Nullable<FugleMarketData.QueryModels.Stock.History.SortType> sort = null)
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+   inherited-prop [FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest] System.Nullable<System.DateTime> From
+   inherited-prop [FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest] System.Nullable<FugleMarketData.QueryModels.Stock.History.SortType> Sort
+   inherited-prop [FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest] System.Nullable<System.DateTime> To
+
+== sealed class FugleMarketData.QueryModels.Stock.Ownership.InstitutionalTradesRequest
+   base: FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor InstitutionalTradesRequest()
+   ctor InstitutionalTradesRequest(System.Nullable<System.DateTime> from = null, System.Nullable<System.DateTime> to = null, System.Nullable<FugleMarketData.QueryModels.Stock.History.SortType> sort = null)
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+   inherited-prop [FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest] System.Nullable<System.DateTime> From
+   inherited-prop [FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest] System.Nullable<FugleMarketData.QueryModels.Stock.History.SortType> Sort
+   inherited-prop [FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest] System.Nullable<System.DateTime> To
+
+== abstract class FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest
+   base: FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   prop System.Nullable<System.DateTime> From { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.Stock.History.SortType> Sort { get; set; }
+   prop System.Nullable<System.DateTime> To { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+
+== sealed class FugleMarketData.QueryModels.Stock.Ownership.TdccDistributionRequest
+   base: FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor TdccDistributionRequest()
+   ctor TdccDistributionRequest(System.Nullable<System.DateTime> from = null, System.Nullable<System.DateTime> to = null, System.Nullable<FugleMarketData.QueryModels.Stock.History.SortType> sort = null)
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+   inherited-prop [FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest] System.Nullable<System.DateTime> From
+   inherited-prop [FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest] System.Nullable<FugleMarketData.QueryModels.Stock.History.SortType> Sort
+   inherited-prop [FugleMarketData.QueryModels.Stock.Ownership.OwnershipRequest] System.Nullable<System.DateTime> To
+
+== class FugleMarketData.QueryModels.Stock.Snapshot.MoverRequest
+   base: FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor MoverRequest()
+   ctor MoverRequest(FugleMarketData.QueryModels.Stock.Snapshot.OperationType operation = GreaterThan, System.Nullable<System.Decimal> value = null)
+   prop System.Nullable<FugleMarketData.QueryModels.Stock.Snapshot.OperationType> Operation { get; set; }
+   prop System.Nullable<System.Decimal> Price { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+
+== enum FugleMarketData.QueryModels.Stock.Snapshot.OperationType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   GreaterThan = 0
+   GreaterThanOrEqual = 1
+   LessThan = 2
+   LessThanOrEqual = 3
+   Equal = 4
+   field static FugleMarketData.QueryModels.Stock.Snapshot.OperationType Equal = 4
+   field static FugleMarketData.QueryModels.Stock.Snapshot.OperationType GreaterThan = 0
+   field static FugleMarketData.QueryModels.Stock.Snapshot.OperationType GreaterThanOrEqual = 1
+   field static FugleMarketData.QueryModels.Stock.Snapshot.OperationType LessThan = 2
+   field static FugleMarketData.QueryModels.Stock.Snapshot.OperationType LessThanOrEqual = 3
+   field System.Int32 value__
+
+== sealed class FugleMarketData.QueryModels.Stock.Technical.BbRequest
+   base: FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor BbRequest()
+   ctor BbRequest(System.Int32 period, System.Nullable<System.DateTime> from = null, System.Nullable<System.DateTime> to = null, System.Nullable<FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame> timeFrame = null)
+   prop System.Int32 Period { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<System.DateTime> From
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame> TimeFrame
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<System.DateTime> To
+
+== sealed class FugleMarketData.QueryModels.Stock.Technical.KdjRequest
+   base: FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor KdjRequest()
+   ctor KdjRequest(System.Int32 rPeriod, System.Int32 kPeriod, System.Int32 dPeriod, System.Nullable<System.DateTime> from = null, System.Nullable<System.DateTime> to = null, System.Nullable<FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame> timeFrame = null)
+   prop System.Int32 DPeriod { get; set; }
+   prop System.Int32 KPeriod { get; set; }
+   prop System.Int32 RPeriod { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<System.DateTime> From
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame> TimeFrame
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<System.DateTime> To
+
+== sealed class FugleMarketData.QueryModels.Stock.Technical.MacdRequest
+   base: FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor MacdRequest()
+   ctor MacdRequest(System.Int32 fast, System.Int32 slow, System.Int32 signal, System.Nullable<System.DateTime> from = null, System.Nullable<System.DateTime> to = null, System.Nullable<FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame> timeFrame = null)
+   prop System.Int32 Fast { get; set; }
+   prop System.Int32 Signal { get; set; }
+   prop System.Int32 Slow { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<System.DateTime> From
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame> TimeFrame
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<System.DateTime> To
+
+== sealed class FugleMarketData.QueryModels.Stock.Technical.RsiRequest
+   base: FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor RsiRequest()
+   ctor RsiRequest(System.Int32 period, System.Nullable<System.DateTime> from = null, System.Nullable<System.DateTime> to = null, System.Nullable<FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame> timeFrame = null)
+   prop System.Int32 Period { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<System.DateTime> From
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame> TimeFrame
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<System.DateTime> To
+
+== sealed class FugleMarketData.QueryModels.Stock.Technical.SmaRequest
+   base: FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   ctor SmaRequest()
+   ctor SmaRequest(System.Int32 period, System.Nullable<System.DateTime> from = null, System.Nullable<System.DateTime> to = null, System.Nullable<FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame> timeFrame = null)
+   prop System.Int32 Period { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<System.DateTime> From
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame> TimeFrame
+   inherited-prop [FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest] System.Nullable<System.DateTime> To
+
+== abstract class FugleMarketData.QueryModels.Stock.Technical.TechnicalRequest
+   base: FugleMarketData.QueryModels.BaseRequest
+   interfaces: FugleMarketData.QueryModels.IQueryModel
+   prop System.Nullable<System.DateTime> From { get; set; }
+   prop System.Nullable<FugleMarketData.QueryModels.Stock.History.HistoryTimeFrame> TimeFrame { get; set; }
+   prop System.Nullable<System.DateTime> To { get; set; }
+   inherited-method [FugleMarketData.QueryModels.BaseRequest] System.String ToQueryString(System.String uri = "")
+
+== enum FugleMarketData.QueryModels.TickerType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   OddLot = 0
+   field static FugleMarketData.QueryModels.TickerType OddLot = 0
+   field System.Int32 value__
+
+== enum FugleMarketData.QueryModels.TradeType
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Volume = 0
+   Value = 1
+   field static FugleMarketData.QueryModels.TradeType Value = 1
+   field static FugleMarketData.QueryModels.TradeType Volume = 0
+   field System.Int32 value__
+
+== abstract class FugleMarketData.WebsocketClient.FugleWebsocketClient
+   ctor FugleWebsocketClient(System.String url, System.String token)
+   field System.Action<System.String> OnClose
+   field System.Action<System.String> OnConnected
+   field System.Action<System.String> OnDisconnected
+   field System.Action<System.String> OnError
+   field System.Action<System.Exception> OnException
+   field System.Action<System.String> OnMessage
+   prop System.Boolean IsConnected { get; }
+   prop System.String Token { get; }
+   prop System.Uri Uri { get; }
+   prop System.Net.WebSockets.WebSocketState WebSocketState { get; }
+   method System.Threading.Tasks.ValueTask Connect(System.Int32 timeoutMilliseconds = 3000, System.Boolean enablePingPong = false)
+   method System.Threading.Tasks.Task Disconnect(System.String msg = "Disconnect")
+   method System.Threading.Tasks.ValueTask Ping(System.String pingMsg = "ping")
+   method System.Threading.Tasks.ValueTask Unsubscribe(FugleMarketData.WebsocketModels.UnsubscribeParams param)
+   method System.Threading.Tasks.ValueTask Unsubscribe(System.String channelId)
+   method System.Threading.Tasks.ValueTask Unsubscribe(System.String[] channelIds)
+
+== class FugleMarketData.WebsocketClient.FugleWebsocketClientFactory
+   prop FugleMarketData.WebsocketClient.FugleWebsocketFutOptClient FutureOption { get; }
+   prop FugleMarketData.WebsocketClient.FugleWebsocketStockClient Stock { get; }
+   method static FugleMarketData.WebsocketClient.FugleWebsocketClientFactory Create(System.String token, FugleMarketData.WebsocketModels.Mode mode = Speed, FugleMarketData.WebsocketClient.WebsocketVersionOptions versions = null, System.String baseUrl = null)
+
+== sealed class FugleMarketData.WebsocketClient.FugleWebsocketFutOptClient
+   base: FugleMarketData.WebsocketClient.FugleWebsocketClient
+   ctor FugleWebsocketFutOptClient(System.String url, System.String token, System.Boolean isSpeedMode)
+   method System.Threading.Tasks.ValueTask Subscribe(FugleMarketData.WebsocketModels.FutureOptionChannel channel, FugleMarketData.WebsocketModels.FutureOptionParams param)
+   method System.Threading.Tasks.ValueTask Subscribe(FugleMarketData.WebsocketModels.FutureOptionChannel channel, System.String symbol)
+   method System.Threading.Tasks.ValueTask Subscribe(FugleMarketData.WebsocketModels.FutureOptionChannel channel, System.String[] symbols)
+   inherited-method [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Threading.Tasks.ValueTask Connect(System.Int32 timeoutMilliseconds = 3000, System.Boolean enablePingPong = false)
+   inherited-method [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Threading.Tasks.Task Disconnect(System.String msg = "Disconnect")
+   inherited-method [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Threading.Tasks.ValueTask Ping(System.String pingMsg = "ping")
+   inherited-method [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Threading.Tasks.ValueTask Unsubscribe(System.String channelId)
+   inherited-method [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Threading.Tasks.ValueTask Unsubscribe(System.String[] channelIds)
+   inherited-method [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Threading.Tasks.ValueTask Unsubscribe(FugleMarketData.WebsocketModels.UnsubscribeParams param)
+   inherited-prop [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Boolean IsConnected
+   inherited-prop [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.String Token
+   inherited-prop [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Uri Uri
+   inherited-prop [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Net.WebSockets.WebSocketState WebSocketState
+   inherited-field [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Action<System.String> OnClose
+   inherited-field [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Action<System.String> OnConnected
+   inherited-field [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Action<System.String> OnDisconnected
+   inherited-field [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Action<System.String> OnError
+   inherited-field [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Action<System.Exception> OnException
+   inherited-field [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Action<System.String> OnMessage
+
+== sealed class FugleMarketData.WebsocketClient.FugleWebsocketStockClient
+   base: FugleMarketData.WebsocketClient.FugleWebsocketClient
+   ctor FugleWebsocketStockClient(System.String url, System.String token, System.Boolean isSpeedMode)
+   method System.Threading.Tasks.ValueTask Subscribe(FugleMarketData.WebsocketModels.StockChannel channel, FugleMarketData.WebsocketModels.StockSubscribeParams param)
+   method System.Threading.Tasks.ValueTask Subscribe(FugleMarketData.WebsocketModels.StockChannel channel, System.String symbol)
+   method System.Threading.Tasks.ValueTask Subscribe(FugleMarketData.WebsocketModels.StockChannel channel, System.String[] symbols)
+   inherited-method [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Threading.Tasks.ValueTask Connect(System.Int32 timeoutMilliseconds = 3000, System.Boolean enablePingPong = false)
+   inherited-method [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Threading.Tasks.Task Disconnect(System.String msg = "Disconnect")
+   inherited-method [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Threading.Tasks.ValueTask Ping(System.String pingMsg = "ping")
+   inherited-method [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Threading.Tasks.ValueTask Unsubscribe(System.String channelId)
+   inherited-method [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Threading.Tasks.ValueTask Unsubscribe(System.String[] channelIds)
+   inherited-method [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Threading.Tasks.ValueTask Unsubscribe(FugleMarketData.WebsocketModels.UnsubscribeParams param)
+   inherited-prop [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Boolean IsConnected
+   inherited-prop [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.String Token
+   inherited-prop [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Uri Uri
+   inherited-prop [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Net.WebSockets.WebSocketState WebSocketState
+   inherited-field [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Action<System.String> OnClose
+   inherited-field [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Action<System.String> OnConnected
+   inherited-field [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Action<System.String> OnDisconnected
+   inherited-field [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Action<System.String> OnError
+   inherited-field [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Action<System.Exception> OnException
+   inherited-field [FugleMarketData.WebsocketClient.FugleWebsocketClient] System.Action<System.String> OnMessage
+
+== static class FugleMarketData.WebsocketClient.WebsocketBaseUrl
+   method static System.Void ValidateBaseUrl(System.String baseUrl)
+   method static System.String WithVersion(System.String baseUrl, System.String version)
+
+== static class FugleMarketData.WebsocketClient.WebsocketVersion
+   method static System.String LatestVersion(System.String product)
+   method static System.String ResolveVersion(System.String product, System.String requested)
+
+== sealed class FugleMarketData.WebsocketClient.WebsocketVersionOptions
+   interfaces: System.IEquatable<FugleMarketData.WebsocketClient.WebsocketVersionOptions>
+   ctor WebsocketVersionOptions()
+   prop System.String FutOpt { get; set; }
+   prop System.String Stock { get; set; }
+   method FugleMarketData.WebsocketClient.WebsocketVersionOptions <Clone>$()
+   method System.Boolean Equals(FugleMarketData.WebsocketClient.WebsocketVersionOptions other)
+   method System.Boolean Equals(System.Object obj)
+   method System.Int32 GetHashCode()
+   method System.String ToString()
+
+== abstract class FugleMarketData.WebsocketModels.BaseParams
+   prop System.String Symbol { get; set; }
+   prop System.Collections.Generic.IEnumerable<System.String> Symbols { get; set; }
+
+== enum FugleMarketData.WebsocketModels.FutureOptionChannel
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Trades = 0
+   Books = 1
+   Candles = 2
+   Aggregates = 3
+   field static FugleMarketData.WebsocketModels.FutureOptionChannel Aggregates = 3
+   field static FugleMarketData.WebsocketModels.FutureOptionChannel Books = 1
+   field static FugleMarketData.WebsocketModels.FutureOptionChannel Candles = 2
+   field static FugleMarketData.WebsocketModels.FutureOptionChannel Trades = 0
+   field System.Int32 value__
+
+== class FugleMarketData.WebsocketModels.FutureOptionParams
+   base: FugleMarketData.WebsocketModels.BaseParams
+   ctor FutureOptionParams()
+   prop System.Boolean AfterHours { get; set; }
+   inherited-prop [FugleMarketData.WebsocketModels.BaseParams] System.String Symbol
+   inherited-prop [FugleMarketData.WebsocketModels.BaseParams] System.Collections.Generic.IEnumerable<System.String> Symbols
+
+== enum FugleMarketData.WebsocketModels.Mode
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Normal = 0
+   Speed = 1
+   field static FugleMarketData.WebsocketModels.Mode Normal = 0
+   field static FugleMarketData.WebsocketModels.Mode Speed = 1
+   field System.Int32 value__
+
+== enum FugleMarketData.WebsocketModels.StockChannel
+   base: System.Enum
+   interfaces: System.IComparable, System.ISpanFormattable, System.IFormattable, System.IConvertible
+   Trades = 0
+   Candles = 1
+   Books = 2
+   Aggregates = 3
+   Indices = 4
+   field static FugleMarketData.WebsocketModels.StockChannel Aggregates = 3
+   field static FugleMarketData.WebsocketModels.StockChannel Books = 2
+   field static FugleMarketData.WebsocketModels.StockChannel Candles = 1
+   field static FugleMarketData.WebsocketModels.StockChannel Indices = 4
+   field static FugleMarketData.WebsocketModels.StockChannel Trades = 0
+   field System.Int32 value__
+
+== class FugleMarketData.WebsocketModels.StockSubscribeParams
+   base: FugleMarketData.WebsocketModels.BaseParams
+   ctor StockSubscribeParams()
+   prop System.Boolean IntradayOddLot { get; set; }
+   inherited-prop [FugleMarketData.WebsocketModels.BaseParams] System.String Symbol
+   inherited-prop [FugleMarketData.WebsocketModels.BaseParams] System.Collections.Generic.IEnumerable<System.String> Symbols
+
+== class FugleMarketData.WebsocketModels.UnsubscribeParams
+   ctor UnsubscribeParams()
+   prop System.String ChannelId { get; set; }
+   prop System.Collections.Generic.IEnumerable<System.String> ChannelIds { get; set; }
+

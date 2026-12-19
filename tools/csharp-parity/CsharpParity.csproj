@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>CsharpParity</AssemblyName>
+    <RootNamespace>CsharpParity</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Official Fubon Neo API v2.5.0 C# package (net6.0) + the same linux-x64
+       native libfubon.so shipped inside that package. Paths are relative to
+       this project: tools/csharp-parity -> workspace/research/... -->
+  <ItemGroup>
+    <Reference Include="FubonNeo">
+      <HintPath>../../../../research/fubon-neo-2.5.0/extracted/csharp/FubonNeo.2.5.0_unpacked/lib/net6.0/FubonNeo.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <None Include="../../../../research/fubon-neo-2.5.0/extracted/csharp/FubonNeo.2.5.0_unpacked/runtimes/linux-x64/native/libfubon.so"
+          Link="libfubon.so"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Dependencies declared by the official FubonNeo 2.5.0 nuspec (net6.0 group) -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.2.0" />
+    <PackageReference Include="StandardSocketsHttpHandler" Version="2.2.0.5" />
+    <PackageReference Include="System.Threading.Channels" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>
