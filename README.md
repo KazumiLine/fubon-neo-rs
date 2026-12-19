@@ -10,15 +10,29 @@
 - 行情：REST 32 個 endpoint、WebSocket stock/futopt 訂閱、query models
 - 輸入輸出經 C# 版同輸入對照驗證（見 `tools/csharp-parity/`、`docs/api-parity.md`）
 
+> **非官方專案**：本專案為社群自行開發的 Rust 綁定，與富邦證券無隸屬、
+> 合作或背書關係；富邦證券不對本專案提供支援。對應官方版本為
+> **Fubon Neo API v2.5.0**（crate 版本號與官方 SDK 版號對齊，原生庫與
+> 綁定規格皆取自該版官方套件）。官方文件與下載：
+> https://www.fbs.com.tw/TradeAPI/docs/download/download-sdk
+>
+> **平台驗證狀態**：目前僅 **Linux x86_64** 實際執行驗證（`cargo test`
+> 與 C# 版同輸入比對）；macOS（x86_64 / aarch64）、Windows（x86_64 / x86）、
+> Linux aarch64 的原生庫已隨附但**未在該平台實際跑過**（Windows x86 僅做
+> 連結測試）。真實帳號登入、下單與行情連線亦未驗證，詳見
+> 「已知限制與未驗證事項」。使用前請自行在測試環境驗證，交易風險自負。
+
 ## 安裝
 
-本 package 以路徑相依使用（未發布 crates.io；原生庫散布授權見下）：
+本 package 未發布 crates.io，以 git 或路徑相依使用（原生庫授權見下）：
 
 ```toml
 [dependencies]
-fubon-neo = { path = "../fubon-neo-rs" }
+fubon-neo = { git = "https://github.com/KazumiLine/fubon-neo-rs" }
+# 或 clone 後以路徑相依：
+# fubon-neo = { path = "../fubon-neo-rs" }
 # 只要 core、不要行情層：
-# fubon-neo = { path = "../fubon-neo-rs", default-features = false }
+# fubon-neo = { git = "https://github.com/KazumiLine/fubon-neo-rs", default-features = false }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
@@ -29,16 +43,16 @@ tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 
 ## 平台矩陣
 
-| 平台 | target | 原生庫 | 備註 |
-|---|---|---|---|
-| Linux x86_64 | `x86_64-unknown-linux-gnu` | `vendor/linux-x64/libfubon.so` | glibc ≥ 2.28；無 musl 版 |
-| Linux aarch64 | `aarch64-unknown-linux-gnu` | `vendor/linux-arm64/libfubon.so` | 同上 |
-| macOS x86_64 | `x86_64-apple-darwin` | `vendor/osx-x64/libfubon.dylib` | |
-| macOS aarch64 | `aarch64-apple-darwin` | `vendor/osx-arm64/libfubon.dylib` | |
-| Windows x86_64 | `x86_64-pc-windows-msvc` | `vendor/win-x64/fubon.dll` + `fubon.lib` | DLL 複製到 exe 旁 |
-| Windows x86 | `i686-pc-windows-msvc` | `vendor/win-x86/fubon.dll` + `fubon.lib` | import lib 由 DLL 匯出表自行產生（官方未提供），見 `vendor/PROVENANCE.md` |
+| 平台 | target | 原生庫 | 實跑驗證 | 備註 |
+|---|---|---|---|---|
+| Linux x86_64 | `x86_64-unknown-linux-gnu` | `vendor/linux-x64/libfubon.so` | ✅ 已驗證 | glibc ≥ 2.28；無 musl 版 |
+| Linux aarch64 | `aarch64-unknown-linux-gnu` | `vendor/linux-arm64/libfubon.so` | 未實跑 | 同上 |
+| macOS x86_64 | `x86_64-apple-darwin` | `vendor/osx-x64/libfubon.dylib` | 未實跑 | |
+| macOS aarch64 | `aarch64-apple-darwin` | `vendor/osx-arm64/libfubon.dylib` | 未實跑 | |
+| Windows x86_64 | `x86_64-pc-windows-msvc` | `vendor/win-x64/fubon.dll` + `fubon.lib` | 未實跑 | DLL 複製到 exe 旁 |
+| Windows x86 | `i686-pc-windows-msvc` | `vendor/win-x86/fubon.dll` + `fubon.lib` | 僅連結測試 | import lib 由 DLL 匯出表自行產生（官方未提供），見 `vendor/PROVENANCE.md` |
 
-其他 target 在 build 時給出明確錯誤訊息。
+其他 target 在 build 時給出明確錯誤訊息。未實跑平台歡迎回報測試結果。
 
 ## 使用範例
 
@@ -167,5 +181,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 `vendor/` 原生庫取自官方 C# SDK v2.5.0 套件（win-x64 `fubon.lib` 取自官方
 C++ 套件，win-x86 `fubon.lib` 由 DLL 匯出表自行產生），
 SHA-256 見 `vendor/SHA256SUMS`，出處見 `vendor/PROVENANCE.md`。
-官方套件未附 LICENSE 檔；本 package 供個人使用，**散布（含多用戶產品內嵌）
-前須取得富邦授權確認**。
+官方套件未附 LICENSE 檔；`vendor/` 內原生庫的權利屬於富邦證券，
+本專案僅為互通性目的隨附。**再散布或用於產品（含多用戶服務內嵌）前，
+請自行向富邦證券確認授權範圍**；本專案的 Rust 程式碼與文件不主張
+對原生庫的任何權利。
