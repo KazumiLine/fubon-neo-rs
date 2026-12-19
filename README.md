@@ -24,15 +24,20 @@
 
 ## 安裝
 
-本 package 未發布 crates.io，以 git 或路徑相依使用（原生庫授權見下）：
+本 package 未發布 crates.io。注意：本 repo 使用 Git SHA-256 object
+format，cargo 內建的 git 抓取（libgit2）尚不支援，**不能直接用
+`git = "..."` 相依**（會報 `unknown remote object format 'sha256'`）。
+請先 clone（需支援 SHA-256 repo 的 git 版本）再以路徑相依：
+
+```bash
+git clone https://github.com/KazumiLine/fubon-neo-rs
+```
 
 ```toml
 [dependencies]
-fubon-neo = { git = "https://github.com/KazumiLine/fubon-neo-rs" }
-# 或 clone 後以路徑相依：
-# fubon-neo = { path = "../fubon-neo-rs" }
+fubon-neo = { path = "../fubon-neo-rs" }
 # 只要 core、不要行情層：
-# fubon-neo = { git = "https://github.com/KazumiLine/fubon-neo-rs", default-features = false }
+# fubon-neo = { path = "../fubon-neo-rs", default-features = false }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
